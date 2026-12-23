@@ -9,10 +9,10 @@ interface Props {
 
 const { title, description, url } = Astro.props;
 
-const ogImagePath = "/banner.png";
+const ogImagePath = "/og.jpg";
 const ogImageUrl = `${url}${ogImagePath}`;
-const ogImageDimensions = { width: 736, height: 414 };
-const ogImageAlt = "Katou Megumi";
+const ogImageDimensions = { width: 1200, height: 630 };
+const ogImageAlt = "Katou Megumi in her school uniform among white cherry blossoms, on a red ground";
 ---
 
 <html lang="en">
@@ -33,7 +33,7 @@ const ogImageAlt = "Katou Megumi";
     <meta property="og:image:secure_url" content={ogImageUrl} />
     <meta property="og:image:width" content={String(ogImageDimensions.width)} />
     <meta property="og:image:height" content={String(ogImageDimensions.height)} />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Katou Megumi" />
@@ -47,8 +47,9 @@ const ogImageAlt = "Katou Megumi";
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Favicon & Icons -->
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" href={ogImagePath} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Theme Color -->
     <meta name="theme-color" content="#eb6170" />
