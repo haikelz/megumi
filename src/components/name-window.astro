@@ -1,0 +1,19 @@
+---
+import { NAME_STROKES } from "./name-strokes";
+
+const WINDOW = NAME_STROKES.filter(({ part }) => part === "heart");
+const LETTERS = NAME_STROKES.filter(({ part }) => part !== "heart");
+---
+
+<svg aria-hidden="true" class="name-window">
+  <mask id="name-window">
+    <rect fill="white" height="100%" width="100%" />
+    <g class="name-zoom">
+      {WINDOW.map(({ d, x }) => <path d={d} transform={`translate(${x} 34)`} />)}
+    </g>
+  </mask>
+  <rect class="name-window-ground" height="100%" mask="url(#name-window)" width="100%" />
+  <g class="name-zoom name-window-letters">
+    {LETTERS.map(({ d, x }) => <path d={d} transform={`translate(${x} 34)`} />)}
+  </g>
+</svg>

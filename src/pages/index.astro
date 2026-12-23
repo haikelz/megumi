@@ -1,365 +1,357 @@
 ---
+import NameWindow from "@/components/name-window.astro";
+import Name from "@/components/name.astro";
+import Petals from "@/components/petals.astro";
 import Layout from "@/layout/Layout.astro";
+import { Monitor, Moon, Sun } from "lucide-react";
 
-const gallery = [
+const LENGTHS = [
   {
-    src: "/assets/katou-3.jpg",
-    alt: "Megumi Kato sitting in front of a laptop",
-    caption: "Quietly present in the process",
-    width: 736,
-    height: 704,
+    alt: "Megumi with a short bob and a white beret, one hand raised to her hair",
+    copy: "A plain bob, worn down. Easy to describe, and easy to lose in a crowd.",
+    id: "short",
+    name: "Short",
+    when: "The day of the hill",
+    width: 1469,
   },
   {
-    src: "/assets/katou-5.jpg",
-    alt: "Megumi Kato reading a book",
-    caption: "Humor when you least expect it",
-    width: 736,
-    height: 920,
+    alt: "Megumi with a ponytail, stretching both arms in her school uniform",
+    copy: "Long enough to tie up. This time, Tomoya notices.",
+    id: "ponytail",
+    name: "Ponytail",
+    when: "Six months later",
+    width: 1207,
   },
   {
-    src: "/assets/katou-6.jpg",
-    alt: "Megumi Kato wearing an apron",
-    caption: "Warmth in ordinary moments",
-    width: 736,
-    height: 633,
+    alt: "Megumi with long hair, looking over her shoulder among falling petals",
+    copy: "Almost as long as Utaha’s. Later, she cuts it back to where it began.",
+    id: "long",
+    name: "Long",
+    when: "A year later",
+    width: 829,
+  },
+];
+
+const COVER_PETALS = [
+  { fall: 0.55, left: 5, shape: 1, size: 4.5, top: 44, turn: 140 },
+  { fall: 0.3, left: 19, shape: 4, size: 2.25, top: 36, turn: -90 },
+  { fall: 0.8, left: 24, shape: 2, size: 3.25, top: 52, turn: 200 },
+  { fall: 0.4, left: 12, shape: 5, size: 2, top: 60, turn: -160 },
+  { fall: 0.65, left: 2, shape: 3, size: 1.75, top: 32, turn: 120 },
+  { fall: 0.5, left: 36, shape: 5, size: 1.75, top: 8, turn: 180 },
+];
+
+const BACK_PETALS = [
+  { fall: 0.7, left: 4, shape: 2, size: 3.5, top: 8, turn: 220 },
+  { fall: 0.4, left: 46, shape: 1, size: 5, top: 3, turn: -140 },
+  { fall: 0.9, left: 62, shape: 4, size: 2.5, top: 4, turn: 260 },
+  { fall: 0.5, left: 82, shape: 5, size: 3, top: 14, turn: -200 },
+  { fall: 0.75, left: 91, shape: 3, size: 2, top: 30, turn: 160 },
+  { fall: 0.35, left: 72, shape: 2, size: 2.25, top: 78, turn: -120 },
+];
+
+const PICTURES = [
+  {
+    alt: "Megumi with long hair in her school uniform, looking over her shoulder among falling petals",
+    size: [1200, 1826],
+    src: "volume-7",
+    tile: "tall",
   },
   {
-    src: "/assets/katou-7.jpg",
-    alt: "Megumi Kato standing on a city street",
-    caption: "An ordinary encounter that changes everything",
-    width: 736,
-    height: 414,
+    alt: "Megumi in a white beret, surrounded by coloured ribbons and small chibi characters",
+    size: [1400, 1408],
+    src: "collection",
+    tile: "square",
+  },
+  {
+    alt: "Megumi smiling and holding her fist out towards you",
+    size: [1200, 676],
+    src: "fist",
+    tile: "small",
+  },
+  {
+    alt: "Megumi talking in front of the classroom windows at sunset",
+    size: [1200, 676],
+    src: "classroom",
+    tile: "small",
+  },
+  {
+    alt: "An ink drawing of Megumi in a striped top, lying down and holding her phone",
+    size: [1600, 1112],
+    src: "message",
+    tile: "large",
+  },
+  {
+    alt: "Megumi in a brown hat, on the phone beside a seal at the aquarium",
+    size: [1200, 676],
+    src: "aquarium",
+    tile: "large",
+  },
+  {
+    alt: "An ink drawing of Megumi in profile, wearing a straw hat against a black ground",
+    size: [898, 1369],
+    src: "profile",
+    tile: "tall",
+  },
+  {
+    alt: "An ink drawing of Megumi in a beret, smiling and holding out a pair of glasses",
+    size: [1200, 1808],
+    src: "glasses",
+    tile: "tall",
+  },
+  {
+    alt: "Megumi smiling beside a full bookshelf",
+    size: [1200, 676],
+    src: "bookshelf",
+    tile: "small",
+  },
+  {
+    alt: "Megumi at night, lit from behind by the lights of the city",
+    size: [1200, 680],
+    src: "night",
+    tile: "small",
+  },
+  {
+    alt: "Megumi with long hair, playing a game with a controller in her hands",
+    size: [1200, 676],
+    src: "controller",
+    tile: "wide",
   },
 ];
 ---
 
 <Layout
-  title="Megumi Kato | The Quiet Heroine"
-  description="An interactive story about Megumi Kato, an understated heroine who slowly becomes unforgettable."
+  description="A fan page for Megumi Kato (加藤恵), the Saekano heroine her own classmate never noticed. See the hill, her three hair lengths, and 11 pictures of her."
+  title="Katou Megumi (Megumi Kato) from Saekano | Fan page"
   url="https://mbakmegumi.ekel.dev"
 >
-  <div class="story-progress" aria-hidden="true"></div>
-
   <header class="site-header">
-    <a class="wordmark" href="#opening" aria-label="Return to the beginning">
-      <span>MEGUMI</span><span class="wordmark-mark">物語</span>
-    </a>
-    <nav aria-label="Story navigation">
-      <a href="#encounter">Encounter</a>
-      <a href="#character">Character</a>
-      <a href="#moments">Moments</a>
+    <nav aria-label="Sections">
+      <a href="#hill">The hill</a>
+      <a href="#hair">Her hair</a>
+      <a href="#pictures">Pictures</a>
     </nav>
     <button
-      class="theme-toggle"
-      type="button"
       aria-label="Theme: system. Select light theme"
+      class="theme-toggle"
+      data-theme="system"
+      type="button"
     >
-      Theme: <span class="theme-label">System</span>
+      <Monitor aria-hidden="true" className="icon-system" />
+      <Sun aria-hidden="true" className="icon-light" />
+      <Moon aria-hidden="true" className="icon-dark" />
     </button>
   </header>
-
   <main id="main-content" tabindex="-1">
-    <section class="hero story-section" id="opening" data-section="opening">
-      <div class="hero-copy reveal">
-        <p class="eyebrow">
-          <span aria-hidden="true">EP. 00</span> The quiet heroine
-        </p>
-        <h1>Never flashy.<br /><em>Never forgotten.</em></h1>
-        <p class="hero-intro">
-          She never demands the spotlight. Megumi arrives quietly, then slowly
-          draws you closer.
-        </p>
-        <a class="primary-link" href="#encounter"
-          >Meet Megumi <span aria-hidden="true">↘</span></a
-        >
-        <p class="hero-note" aria-hidden="true">slow-burn heroine route ✦</p>
-      </div>
-
-      <div class="hero-visual reveal" style="--delay: 140ms">
-        <span class="visual-sticker" aria-hidden="true"
-          >Haikel's<br />wife ♡</span
-        >
-        <button
-          class="hero-image-wrap media-button"
-          type="button"
-          data-lightbox
-          data-image="/assets/katou-2.jpg"
-          data-alt="Megumi Kato wearing a pink hoodie"
-          aria-label="Enlarge the hero image of Megumi Kato"
-        >
-          <img
-            src="/assets/katou-2.jpg"
-            alt="Megumi Kato wearing a pink hoodie"
-            width="675"
-            height="675"
-            fetchpriority="high"
-          />
-        </button>
-        <p class="hero-caption">
-          <strong>Megumi Kato</strong><br />Saenai Heroine no Sodatekata
-        </p>
-      </div>
-    </section>
-
-    <section
-      class="encounter story-section"
-      id="encounter"
-      data-section="encounter"
-    >
-      <div class="chapter-rail" aria-hidden="true">
-        <span>ENCOUNTER</span>
-      </div>
-      <div class="encounter-image reveal">
-        <button
-          class="media-button"
-          type="button"
-          data-lightbox
-          data-image="/assets/katou-7.jpg"
-          data-alt="Megumi Kato during an encounter on a city street"
-          aria-label="Enlarge Megumi Kato's encounter scene"
-        >
-          <img
-            src="/assets/katou-7.jpg"
-            alt="Megumi Kato during an encounter on a city street"
-            width="736"
-            height="414"
-            loading="lazy"
-          />
-        </button>
-      </div>
-      <div class="encounter-copy reveal" style="--delay: 100ms">
-        <p class="scene-label">
-          <span aria-hidden="true">01 /</span> A simple encounter
-        </p>
-        <h2>No dramatic entrance.</h2>
-        <p>
-          Without striking hair or an explosive personality, Megumi appears like
-          someone you might easily overlook.
-        </p>
-        <p class="accent-copy">That is exactly why she feels real.</p>
-      </div>
-    </section>
-
-    <section
-      class="character story-section"
-      id="character"
-      data-section="character"
-    >
-      <div class="character-heading reveal">
-        <p class="scene-label">
-          <span aria-hidden="true">02 /</span> What makes Megumi different?
-        </p>
-        <h2>She never tries to look <em>special.</em></h2>
-        <p class="character-instruction">
-          Choose a trait to reveal a different scene.
-        </p>
-      </div>
-
-      <div class="character-grid">
-        <figure class="portrait-card reveal">
-          <button
-            class="portrait-frame media-button"
-            type="button"
-            data-lightbox
-            data-image="/assets/katou-1.jpg"
-            data-alt="Megumi Kato in her school uniform"
-            aria-label="Enlarge Megumi Kato's character scene"
-          >
-            <img
-              class="character-portrait"
-              src="/assets/katou-1.jpg"
-              alt="Megumi Kato in her school uniform"
-              width="720"
-              height="719"
-              loading="lazy"
-            />
-          </button>
-          <figcaption class="character-caption" aria-live="polite">
-            A quiet expression, a steady presence.
-          </figcaption>
-        </figure>
-
-        <div class="traits reveal" style="--delay: 100ms">
-          <button
-            class="trait is-active"
-            type="button"
-            aria-pressed="true"
-            data-image="/assets/katou-1.jpg"
-            data-alt="Megumi Kato in her school uniform"
-            data-caption="A quiet expression, a steady presence."
-          >
-            <span class="trait-label">Presence</span>
-            <span class="trait-name">Quiet</span>
-            <span class="trait-copy"
-              >She never demands attention. Closeness grows naturally around
-              her.</span
-            >
-          </button>
-          <button
-            class="trait"
-            type="button"
-            aria-pressed="false"
-            data-image="/assets/katou-3.jpg"
-            data-alt="Megumi Kato sitting quietly in front of a laptop"
-            data-caption="Grounded, even in the middle of a complicated process."
-          >
-            <span class="trait-label">Nature</span>
-            <span class="trait-name">Grounded</span>
-            <span class="trait-copy"
-              >Honest, perceptive, and often the most reasonable voice in the
-              story.</span
-            >
-          </button>
-          <button
-            class="trait"
-            type="button"
-            aria-pressed="false"
-            data-image="/assets/katou-5.jpg"
-            data-alt="Megumi Kato reading a book with a playful expression"
-            data-caption="Her charm appears slowly, often when you least expect it."
-          >
-            <span class="trait-label">Charm</span>
-            <span class="trait-name">Gradual</span>
-            <span class="trait-copy"
-              >Her charm never arrives all at once. You notice it only after she
-              already feels close.</span
-            >
-          </button>
+    <section class="cover" id="cover">
+      <Name />
+      <Petals petals={COVER_PETALS} />
+      <img
+        alt="Megumi in her school uniform, looking at you from among white cherry blossoms"
+        class="cover-art"
+        fetchpriority="high"
+        height="2200"
+        sizes="(max-width: 44rem) 145vw, (max-aspect-ratio: 5/4) 145vw, 75vw"
+        src="/assets/megumi/cover.webp"
+        srcset="/assets/megumi/cover-1100.webp 1100w, /assets/megumi/cover-1650.webp 1650w, /assets/megumi/cover.webp 2200w"
+        width="2200"
+      />
+      <div class="obi">
+        <Name />
+        <h1>You almost walked past Katou Megumi.</h1>
+        <div class="obi-pitch">
+          <p>
+            She is the heroine of the anime Saekano, and so ordinary that a boy
+            in her own class never noticed her. Look again.
+          </p>
+          <a class="button" href="#hill">Go to the hill</a>
         </div>
       </div>
     </section>
-
-    <section
-      class="interlude story-section"
-      aria-label="A quote from Megumi Kato"
-    >
-      <button
-        class="interlude-media media-button reveal"
-        type="button"
-        data-lightbox
-        data-image="/assets/katou-megumi.gif"
-        data-alt="An animated clip of Megumi Kato"
-        aria-label="Enlarge the animated clip of Megumi Kato"
-      >
+    <section class="hill" id="hill">
+      <div class="hill-stage">
         <img
-          src="/assets/katou-megumi.gif"
-          alt="An animated clip of Megumi Kato"
-          width="500"
-          height="281"
+          alt="A steep street under cherry trees, with a small figure standing at the top"
+          class="hill-far"
+          height="1260"
           loading="lazy"
+          src="/assets/megumi/hill.webp"
+          width="2240"
         />
-      </button>
-      <blockquote class="reveal" style="--delay: 100ms">
-        <p>
-          “I only want the chance to fall in love, even if it is just a little.”
-        </p>
-        <footer>Megumi Kato</footer>
-      </blockquote>
+        <div class="hill-near">
+          <img
+            alt="The same girl up close: Megumi in a white beret and a coral cardigan, against a blue sky full of petals"
+            height="1182"
+            loading="lazy"
+            src="/assets/megumi/hill-close.webp"
+            width="2240"
+          />
+        </div>
+        <div class="hill-before">
+          <h2><span class="plate">Look at the top of the hill.</span></h2>
+          <p>
+            <span class="plate">
+              The wind has just taken a girl’s white beret. A boy named Tomoya
+              catches it, and calls it fate.
+            </span>
+          </p>
+        </div>
+        <div class="hill-after">
+          <p aria-hidden="true" class="hill-fate" lang="ja">
+            <span>運命の人は、</span><span>同じクラスだった。</span>
+          </p>
+          <p>
+            <span class="plate">
+              She is in his class. She has been since first year.
+            </span>
+          </p>
+        </div>
+      </div>
     </section>
-
-    <section class="moments story-section" id="moments" data-section="moments">
-      <div class="moments-heading reveal">
-        <p class="scene-label">
-          <span aria-hidden="true">03 /</span> Collected memories
-        </p>
-        <h2>Small moments.<br />Lasting impressions.</h2>
+    <section class="hair" id="hair">
+      <div class="hair-heading">
+        <h2>Her hair tells you how long you’ve been looking.</h2>
         <p>
-          Choose a frame and discover the sides of Megumi that make her feel
-          close.
+          Megumi starts growing it out the day of the hill. Choose a length.
         </p>
       </div>
-
-      <div class="gallery" aria-label="A gallery of Megumi Kato moments">
+      <div class="hair-track">
+        <div class="hair-pin">
+          <div class="hair-stage">
+            {
+              LENGTHS.map((length, index) => (
+                <div
+                  class="figure"
+                  data-length={length.id}
+                  data-place={index === 0 ? "0" : index === 1 ? "1" : "-1"}
+                  style={`--shape:url(/assets/megumi/hair-${length.id}.webp);--ratio:${length.width / 1100}`}
+                >
+                  <span class="figure-shade" />
+                  <img
+                    alt={length.alt}
+                    height="1100"
+                    loading="lazy"
+                    src={`/assets/megumi/hair-${length.id}.webp`}
+                    width={length.width}
+                  />
+                </div>
+              ))
+            }
+          </div>
+          <div class="lengths">
+            {
+              LENGTHS.map((length, index) => (
+                <button
+                  aria-pressed={index === 0 ? "true" : "false"}
+                  class="length"
+                  data-length={length.id}
+                  type="button"
+                >
+                  <span class="length-name">{length.name}</span>
+                  <span class="length-when">{length.when}</span>
+                  <span class="length-copy">{length.copy}</span>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+    <section aria-label="A quote from Megumi Kato" class="clip">
+      <div class="clip-stage">
+        <blockquote>
+          <p>“I’m fine with a chance to fall in love, just a little.”</p>
+          <footer>Megumi Kato</footer>
+        </blockquote>
+        <button
+          aria-label="Open the animated clip of Megumi Kato"
+          class="clip-media"
+          data-alt="An animated clip of Megumi Kato"
+          data-image="/assets/katou-megumi.gif"
+          data-lightbox
+          type="button"
+        >
+          <video
+            height="720"
+            loop
+            muted
+            playsinline
+            poster="/assets/art/eyecatch.webp"
+            preload="none"
+            src="/assets/art/eyecatch.mp4"
+            width="1280"></video>
+        </button>
+        <NameWindow />
+      </div>
+    </section>
+    <section class="pictures" id="pictures">
+      <div class="bento">
+        <div class="bento-heading">
+          <h2>Give her the frame and she fills it.</h2>
+          <p>Select a picture to see it larger.</p>
+        </div>
         {
-          gallery.map((item, index) => (
+          PICTURES.map(({ alt, size, src, tile }) => (
             <button
-              class="gallery-item reveal"
-              style={`--delay: ${index * 60}ms`}
-              type="button"
+              aria-label={`Enlarge: ${alt}`}
+              class={`tile tile-${tile}`}
+              data-alt={alt}
+              data-image={`/assets/megumi/${src}.webp`}
               data-lightbox
-              data-image={item.src}
-              data-alt={item.alt}
-              aria-label={`Enlarge: ${item.caption}`}
+              type="button"
             >
-              <span class="gallery-image">
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  loading="lazy"
-                  width={item.width}
-                  height={item.height}
-                />
-              </span>
-              <span class="gallery-caption">{item.caption}</span>
+              <img
+                alt={alt}
+                height={size[1]}
+                loading="lazy"
+                src={`/assets/megumi/${src}.webp`}
+                width={size[0]}
+              />
             </button>
           ))
         }
       </div>
     </section>
-
-    <section class="finale story-section" data-section="finale">
-      <button
-        class="finale-art media-button reveal"
-        type="button"
-        data-lightbox
-        data-image="/assets/saenai_heroine_no_sodatekata_114.jpg"
-        data-alt="A vertical sketch illustration of Megumi Kato"
-        aria-label="Enlarge the sketch illustration of Megumi Kato"
-      >
-        <img
-          src="/assets/saenai_heroine_no_sodatekata_114.jpg"
-          alt="A vertical sketch illustration of Megumi Kato"
-          width="377"
-          height="700"
-          loading="lazy"
-        />
-      </button>
-      <div class="finale-copy reveal" style="--delay: 120ms">
-        <p class="scene-label">
-          <span aria-hidden="true">04 /</span> An impression that lasts
-        </p>
-        <h2>Her simplicity leaves the deepest mark.</h2>
-        <p>
-          Megumi never arrives to steal the spotlight. Her impression grows
-          slowly, then stays with you far longer.
-        </p>
-        <a href="#opening" class="text-link"
-          >Read from the beginning <span aria-hidden="true">↑</span></a
-        >
+    <section class="back">
+      <Petals petals={BACK_PETALS} />
+      <img
+        alt="An ink drawing of Megumi in profile, wearing a hooded jacket and a backpack"
+        height="1372"
+        loading="lazy"
+        src="/assets/megumi/sketch.webp"
+        width="810"
+      />
+      <div class="back-copy">
+        <h2>You won’t walk past her again.</h2>
+        <p>Her given name, <span lang="ja">恵</span>, means blessing.</p>
+        <dl>
+          <dt>Birthday</dt>
+          <dd>September 23</dd>
+          <dt>School</dt>
+          <dd>Toyogasaki Academy</dd>
+          <dt>Voice</dt>
+          <dd>Kiyono Yasuno</dd>
+          <dt>Series</dt>
+          <dd>Saekano: How to Raise a Boring Girlfriend</dd>
+        </dl>
+        <a class="button" href="#cover">Meet her again</a>
       </div>
+      <p class="back-close">
+        <b aria-hidden="true" lang="ja">またね。</b><span>See you.</span>
+      </p>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <p>My Beloved Wife</p>
-    <p>Katou Megumi</p>
-  </footer>
-
-  <dialog class="lightbox" aria-label="Image preview">
-    <div class="lightbox-panel">
-      <div class="lightbox-media">
-        <img src="" alt="" />
-      </div>
-      <div class="lightbox-actions">
-        <span class="lightbox-hint">Image preview</span>
-        <button
-          class="lightbox-close"
-          type="button"
-          aria-label="Close image preview">Close</button
-        >
-      </div>
+  <dialog aria-label="Image preview" class="lightbox">
+    <img alt="" src="" />
+    <div class="lightbox-actions">
+      <button class="button lightbox-close" type="button">Close</button>
     </div>
   </dialog>
-
   <script>
-    import gsap from "gsap";
-    import ScrollTrigger from "gsap/ScrollTrigger";
-
-    gsap.registerPlugin(ScrollTrigger);
+    import { startMotion } from "@/scripts/motion";
 
     const root = document.documentElement;
     const toggle = document.querySelector<HTMLButtonElement>(".theme-toggle");
-    const themeLabel = document.querySelector<HTMLElement>(".theme-label");
     const themes = ["system", "light", "dark"] as const;
     type Theme = (typeof themes)[number];
 
@@ -372,9 +364,7 @@ const gallery = [
         theme === "dark" || (theme === "system" && systemDark),
       );
       localStorage.setItem("theme", theme);
-      if (themeLabel)
-        themeLabel.textContent =
-          theme === "system" ? "System" : theme === "light" ? "Light" : "Dark";
+      if (toggle) toggle.dataset.theme = theme;
       const nextTheme = themes[(themes.indexOf(theme) + 1) % themes.length];
       toggle?.setAttribute(
         "aria-label",
@@ -383,288 +373,41 @@ const gallery = [
     }
 
     const storedTheme = localStorage.getItem("theme");
-    const initialTheme: Theme = themes.includes(storedTheme as Theme)
-      ? (storedTheme as Theme)
-      : "system";
-    applyTheme(initialTheme);
+    applyTheme(
+      themes.includes(storedTheme as Theme) ? (storedTheme as Theme) : "system",
+    );
     toggle?.addEventListener("click", () => {
       const current = localStorage.getItem("theme") as Theme;
       applyTheme(themes[(themes.indexOf(current) + 1) % themes.length]);
     });
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    const revealItems = document.querySelectorAll<HTMLElement>(".reveal");
-    if (reducedMotion) {
-      revealItems.forEach((item) => item.classList.add("is-visible"));
-    } else {
-      const revealObserver = new IntersectionObserver(
-        (entries, observer) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.16 },
+    const figures = [...document.querySelectorAll<HTMLElement>(".figure")];
+    const lengths = [...document.querySelectorAll<HTMLElement>(".length")];
+
+    function chooseLength(id: string | undefined) {
+      const active = lengths.findIndex((length) => length.dataset.length === id);
+      lengths.forEach((length, index) =>
+        length.setAttribute("aria-pressed", String(index === active)),
       );
-      revealItems.forEach((item) => revealObserver.observe(item));
+      figures.forEach((figure, index) => {
+        const place = (index - active + figures.length) % figures.length;
+        figure.dataset.place = String(place === 2 ? -1 : place);
+      });
     }
 
-    const sections = document.querySelectorAll<HTMLElement>("[data-section]");
-    const navLinks = document.querySelectorAll<HTMLAnchorElement>("nav a");
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          navLinks.forEach((link) =>
-            link.classList.toggle(
-              "is-active",
-              link.hash === `#${entry.target.id}`,
-            ),
-          );
-        });
-      },
-      { rootMargin: "-42% 0px -48%", threshold: 0 },
-    );
-    sections.forEach((section) => sectionObserver.observe(section));
-
-    const portrait = document.querySelector<HTMLImageElement>(
-      ".character-portrait",
-    );
-    const portraitFrame =
-      document.querySelector<HTMLElement>(".portrait-frame");
-    const characterCaption =
-      document.querySelector<HTMLElement>(".character-caption");
-    const traits = document.querySelectorAll<HTMLButtonElement>(".trait");
-
-    function selectTrait(selected: HTMLButtonElement) {
-      if (
-        !portrait ||
-        !portraitFrame ||
-        !characterCaption ||
-        selected.classList.contains("is-active")
-      )
-        return;
-      traits.forEach((trait) => {
-        const active = trait === selected;
-        trait.classList.toggle("is-active", active);
-        trait.setAttribute("aria-pressed", String(active));
-      });
-
-      const swapPortrait = () => {
-        portrait.src = selected.dataset.image || portrait.src;
-        portrait.alt = selected.dataset.alt || portrait.alt;
-        portraitFrame.dataset.image = selected.dataset.image || portrait.src;
-        portraitFrame.dataset.alt = selected.dataset.alt || portrait.alt;
-        characterCaption.textContent = selected.dataset.caption || "";
-        requestAnimationFrame(() =>
-          portraitFrame.classList.remove("is-changing"),
-        );
-      };
-
-      if (reducedMotion) {
-        swapPortrait();
-      } else {
-        portraitFrame.classList.add("is-changing");
-        window.setTimeout(swapPortrait, 180);
-      }
-    }
-
-    traits.forEach((trait) =>
-      trait.addEventListener("click", () => selectTrait(trait)),
+    [...figures, ...lengths].forEach((item) =>
+      item.addEventListener("click", () => chooseLength(item.dataset.length)),
     );
 
-    if (!reducedMotion) {
-      const motion = gsap.matchMedia();
+    startMotion(chooseLength);
 
-      gsap
-        .timeline({
-          scrollTrigger: {
-            trigger: "#opening",
-            start: "top top",
-            end: "bottom top",
-            scrub: 0.8,
-          },
-        })
-        .to(".hero-copy", { yPercent: -18, opacity: 0.24, ease: "none" }, 0)
-        .to(
-          ".hero-image-wrap",
-          { yPercent: 12, scale: 0.9, rotation: 3, ease: "none" },
-          0,
-        )
-        .to(".visual-sticker", { y: -42, rotation: 26, ease: "none" }, 0);
-
-      gsap.fromTo(
-        ".interlude",
-        {
-          clipPath: "inset(12% 5% round 2rem)",
-        },
-        {
-          clipPath: "inset(0% 0% round 0rem)",
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".interlude",
-            start: "top bottom",
-            end: "top top",
-            scrub: 0.8,
-          },
-        },
-      );
-
-      gsap.fromTo(
-        ".interlude blockquote",
-        {
-          scale: 0.88,
-          rotation: 2,
-        },
-        {
-          scale: 1,
-          rotation: 0,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: ".interlude",
-            start: "top 82%",
-            end: "center center",
-            scrub: 0.8,
-          },
-        },
-      );
-
-      traits.forEach((trait) => {
-        ScrollTrigger.create({
-          trigger: trait,
-          start: "top 62%",
-          end: "bottom 38%",
-          onEnter: () => selectTrait(trait),
-          onEnterBack: () => selectTrait(trait),
-        });
-      });
-
-      motion.add("(min-width: 901px)", () => {
-        const encounterTimeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: "#encounter",
-            start: "top top",
-            end: "+=110%",
-            pin: true,
-            scrub: 0.8,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        encounterTimeline
-          .fromTo(
-            ".encounter-image .media-button",
-            {
-              clipPath: "inset(14% 9% round 1.5rem)",
-              scale: 0.88,
-            },
-            {
-              clipPath: "inset(0% 0% round 0.75rem)",
-              scale: 1,
-              ease: "power2.inOut",
-              duration: 1,
-            },
-            0,
-          )
-          .fromTo(
-            ".encounter-copy > *",
-            {
-              opacity: 0,
-              x: 56,
-            },
-            {
-              opacity: 1,
-              x: 0,
-              stagger: 0.1,
-              ease: "power3.out",
-              duration: 0.65,
-            },
-            0.18,
-          )
-          .to(
-            ".encounter-image img",
-            {
-              scale: 1.08,
-              ease: "none",
-              duration: 1,
-            },
-            0,
-          );
-
-        const gallery = document.querySelector<HTMLElement>(".gallery");
-        const moments = document.querySelector<HTMLElement>("#moments");
-        if (gallery && moments) {
-          const galleryTravel = () =>
-            Math.max(0, gallery.scrollWidth - moments.clientWidth + 64);
-          gsap.to(gallery, {
-            x: () => -galleryTravel(),
-            ease: "none",
-            scrollTrigger: {
-              trigger: moments,
-              start: "top top",
-              end: () =>
-                `+=${Math.max(window.innerHeight, galleryTravel() * 1.8)}`,
-              pin: true,
-              scrub: 0.8,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-            },
-          });
-        }
-      });
-
-      motion.add("(max-width: 900px)", () => {
-        gsap.utils
-          .toArray<HTMLElement>(
-            ".encounter-image, .portrait-card, .interlude-media, .finale-art",
-          )
-          .forEach((element, index) => {
-            gsap.fromTo(
-              element,
-              {
-                y: index % 2 === 0 ? 18 : -12,
-              },
-              {
-                y: index % 2 === 0 ? -18 : 12,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: element,
-                  start: "top bottom",
-                  end: "bottom top",
-                  scrub: 0.8,
-                },
-              },
-            );
-          });
-      });
-
-      gsap.fromTo(
-        ".finale-art img",
-        {
-          yPercent: -7,
-          scale: 1.08,
-        },
-        {
-          yPercent: 7,
-          scale: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".finale",
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.8,
-          },
-        },
-      );
-
-      window.addEventListener("load", () => ScrollTrigger.refresh(), {
-        once: true,
-      });
+    const clip = document.querySelector<HTMLVideoElement>(".clip video");
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (clip && !still) {
+      new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) clip.play().catch(() => {});
+        else clip.pause();
+      }).observe(clip);
     }
 
     const dialog = document.querySelector<HTMLDialogElement>(".lightbox");

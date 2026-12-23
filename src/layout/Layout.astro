@@ -1,7 +1,5 @@
 ---
 import "@/styles/global.css";
-import "@fontsource/geist-mono";
-import "@fontsource/geist-sans";
 
 interface Props {
   title: string;
@@ -14,7 +12,7 @@ const { title, description, url } = Astro.props;
 const ogImagePath = "/banner.png";
 const ogImageUrl = `${url}${ogImagePath}`;
 const ogImageDimensions = { width: 736, height: 414 };
-const ogImageAlt = "Mbak Megumi — Katou Megumi tribute site";
+const ogImageAlt = "Katou Megumi";
 ---
 
 <html lang="en">
@@ -23,7 +21,6 @@ const ogImageAlt = "Mbak Megumi — Katou Megumi tribute site";
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="author" content="Haikel" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={url} />
 
@@ -39,7 +36,7 @@ const ogImageAlt = "Mbak Megumi — Katou Megumi tribute site";
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:site_name" content="Mbak Megumi" />
+    <meta property="og:site_name" content="Katou Megumi" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -54,8 +51,7 @@ const ogImageAlt = "Mbak Megumi — Katou Megumi tribute site";
     <link rel="apple-touch-icon" href={ogImagePath} />
 
     <!-- Theme Color -->
-    <meta name="theme-color" content="#f5f5f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eb6170" />
 
     <meta name="generator" content={Astro.generator} />
     <link rel="sitemap" href="/sitemap.xml" />
@@ -66,7 +62,7 @@ const ogImageAlt = "Mbak Megumi — Katou Megumi tribute site";
       "@graph": [
         {
           "@type": "WebSite",
-          "name": "Mbak Megumi",
+          "name": "Katou Megumi",
           "url": url,
           "description": description,
           "inLanguage": "en",
@@ -80,8 +76,8 @@ const ogImageAlt = "Mbak Megumi — Katou Megumi tribute site";
             "@type": "Person",
             "name": "Megumi Kato",
             "alternateName": "Katou Megumi",
-            "description": "The quiet heroine from Saenai Heroine no Sodatekata — an ordinary girl whose presence slowly becomes unforgettable.",
-            "image": `${url}/assets/katou-2.jpg`,
+            "description": "The heroine of Saenai Heroine no Sodatekata, so ordinary that her own classmate never noticed her.",
+            "image": `${url}/assets/megumi/collection.webp`,
           },
           "primaryImageOfPage": {
             "@type": "ImageObject",
@@ -107,7 +103,6 @@ const ogImageAlt = "Mbak Megumi — Katou Megumi tribute site";
     </script>
   </head>
   <body>
-    <div class="page-bg-grid" aria-hidden="true"></div>
     <a class="skip-link" href="#main-content">Skip to the story</a>
     <slot />
   </body>

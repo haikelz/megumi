@@ -1,0 +1,27 @@
+---
+type Props = { readonly petals: readonly Petal[] };
+type Petal = {
+  readonly fall: number;
+  readonly left: number;
+  readonly shape: number;
+  readonly size: number;
+  readonly top: number;
+  readonly turn: number;
+};
+
+const { petals } = Astro.props;
+---
+
+<div aria-hidden="true" class="petals">
+  {
+    petals.map(({ fall, left, shape, size, top, turn }) => (
+      <img
+        alt=""
+        data-fall={fall}
+        data-turn={turn}
+        src={`/assets/megumi/petal-${shape}.webp`}
+        style={`left:${left}%;top:${top}%;width:${size}rem`}
+      />
+    ))
+  }
+</div>

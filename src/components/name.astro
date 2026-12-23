@@ -1,0 +1,15 @@
+---
+import { NAME_STROKES } from "./name-strokes";
+---
+
+<svg aria-hidden="true" class="name" viewBox="0 0 612 232">
+  <text x="200" y="24">かとう</text>
+  <text x="512" y="24">めぐみ</text>
+  {
+    NAME_STROKES.map(({ d, part, x }, index) => (
+      <g class={part} style={`--stroke:${index}`} transform={`translate(${x} 34)`}>
+        <path d={d} />
+      </g>
+    ))
+  }
+</svg>
