@@ -1,0 +1,460 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T00:00:00Z",
+  "title": "Design System: Katou Megumi",
+  "extensions": {
+    "colorMeta": {
+      "jacket-red": {
+        "role": "primary",
+        "displayName": "Jacket Red",
+        "canonical": "#eb6170",
+        "tonalRamp": [
+          "#1e0004",
+          "#4b0112",
+          "#771929",
+          "#a53243",
+          "#d44d5e",
+          "#f27b85",
+          "#fcb3b6",
+          "#fee9e9"
+        ]
+      },
+      "crimson": {
+        "role": "secondary",
+        "displayName": "Crimson",
+        "canonical": "#d42a50",
+        "tonalRamp": [
+          "#1e0004",
+          "#4a0415",
+          "#7e0127",
+          "#af1e40",
+          "#e03a5b",
+          "#fe7082",
+          "#fdb2b7",
+          "#ffe8e9"
+        ]
+      },
+      "obi-plum": {
+        "role": "secondary",
+        "displayName": "Obi Plum",
+        "canonical": "#3a1f47",
+        "tonalRamp": [
+          "#110616",
+          "#2d1e35",
+          "#4d3957",
+          "#6f567c",
+          "#9375a3",
+          "#b499c3",
+          "#d6bfe3",
+          "#f6e9fe"
+        ]
+      },
+      "blossom": {
+        "role": "tertiary",
+        "displayName": "Blossom",
+        "canonical": "#fbd3de",
+        "tonalRamp": [
+          "#13070b",
+          "#311f24",
+          "#523a41",
+          "#755860",
+          "#9b7781",
+          "#bb9ba4",
+          "#ddc0c8",
+          "#fee8ee"
+        ]
+      },
+      "hair-shade": {
+        "role": "tertiary",
+        "displayName": "Hair Shade",
+        "canonical": "#f3a5ba",
+        "tonalRamp": [
+          "#19030a",
+          "#3b1823",
+          "#60313f",
+          "#884c5e",
+          "#b1697e",
+          "#d190a1",
+          "#f1b7c6",
+          "#fee8ed"
+        ]
+      },
+      "hill-sky": {
+        "role": "tertiary",
+        "displayName": "Hill Sky",
+        "canonical": "#a9d8ef",
+        "tonalRamp": [
+          "#010d14",
+          "#112833",
+          "#284655",
+          "#426779",
+          "#5d899e",
+          "#85acbf",
+          "#aecfe0",
+          "#dbf3ff"
+        ]
+      },
+      "plum-ink": {
+        "role": "neutral",
+        "displayName": "Plum Ink",
+        "canonical": "#2b1430",
+        "tonalRamp": [
+          "#100713",
+          "#2d1f30",
+          "#4d3a51",
+          "#6f5874",
+          "#937799",
+          "#b49bb9",
+          "#d6c1db",
+          "#fae7fe"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff"
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Night Paper (dark theme paper)",
+        "canonical": "#201426",
+        "tonalRamp": [
+          "#0e0911",
+          "#29222d",
+          "#483e4d",
+          "#685c6f",
+          "#8b7c93",
+          "#ad9fb4",
+          "#d0c4d6",
+          "#f4eaf9"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink (dark theme ink)",
+        "canonical": "#fbf3f8"
+      },
+      "night-obi": {
+        "role": "secondary",
+        "displayName": "Night Obi (dark theme band)",
+        "canonical": "#4d2a60"
+      },
+      "night-hair-ground": {
+        "role": "tertiary",
+        "displayName": "Night Hair Ground",
+        "canonical": "#4a2350"
+      },
+      "night-hair-shade": {
+        "role": "tertiary",
+        "displayName": "Night Hair Shade",
+        "canonical": "#70407a"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The cover headline on the obi."
+      },
+      "display-stacked": {
+        "displayName": "Display, stacked",
+        "purpose": "The cover headline when the band stacks under the picture."
+      },
+      "back-headline": {
+        "displayName": "Back Headline",
+        "purpose": "The back cover heading."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings; the back cover heading runs larger."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "The clip quote on plum."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Hair length names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Copy."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hill text and back-cover text."
+      },
+      "length-copy": {
+        "displayName": "Length Copy",
+        "purpose": "The line under each hair length."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons and navigation."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Small supporting text, such as the bento hint and the facts."
+      },
+      "name-reading": {
+        "displayName": "Name Reading",
+        "purpose": "The kana reading above 加藤恵, in SVG units."
+      },
+      "vertical-ja": {
+        "displayName": "Vertical Japanese",
+        "purpose": "Vertical Japanese artwork lines, lang=ja and aria-hidden."
+      },
+      "bento-headline": {
+        "displayName": "Bento Headline",
+        "purpose": "The heading tile in the picture grid."
+      }
+    },
+    "fonts": [
+      {
+        "family": "Mochiy Pop Megumi",
+        "source": "Mochiy Pop One (OFL)",
+        "weights": [
+          400
+        ],
+        "files": "src/assets/fonts/mochiy-pop-megumi.woff2",
+        "note": "Subset with pyftsubset: Latin plus only the Japanese characters in use."
+      },
+      {
+        "family": "Zen Maru Megumi",
+        "source": "Zen Maru Gothic (OFL)",
+        "weights": [
+          500,
+          700
+        ],
+        "files": "src/assets/fonts/zen-maru-megumi-*.woff2",
+        "note": "Subset with pyftsubset: Latin plus only the Japanese characters in use."
+      },
+      {
+        "family": "Shippori Megumi",
+        "source": "Shippori Mincho B1 (OFL)",
+        "weights": [
+          500
+        ],
+        "files": "src/assets/fonts/shippori-megumi.woff2",
+        "note": "Subset with pyftsubset: Latin plus only the Japanese characters in use."
+      }
+    ],
+    "shadows": [],
+    "motion": [
+      {
+        "name": "out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing, for every transition."
+      },
+      {
+        "name": "state",
+        "value": "200ms",
+        "purpose": "Button, link underline and theme toggle colour changes; hair length buttons use 250ms."
+      },
+      {
+        "name": "obi-wrap",
+        "value": "1000ms",
+        "purpose": "The band wipes on from the left on load, only without reduced motion."
+      },
+      {
+        "name": "hair-move",
+        "value": "800ms",
+        "purpose": "Hair cut-outs moving between centre and sides."
+      },
+      {
+        "name": "picture-hover",
+        "value": "700ms",
+        "purpose": "Pictures scale to 1.03 on hover."
+      },
+      {
+        "name": "hill-scrub",
+        "value": "GSAP ScrollTrigger, scrub 0.5",
+        "purpose": "The hill zooms to the faceless figure, then a slit opens on her. Reduced motion shows two still frames."
+      },
+      {
+        "name": "name-window",
+        "value": "420vh scroll",
+        "purpose": "加藤恵 enlarges over a 420vh scroll until 恵 is a window onto the clip, then the quote slides in. Reduced motion shows the clip and quote at rest."
+      },
+      {
+        "name": "shutters",
+        "value": "1000ms",
+        "purpose": "Bento tiles open from four sides as they enter."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stacked",
+        "value": "max-width: 44rem, or max-aspect-ratio: 5/4",
+        "purpose": "Cover band stacks under the picture; lengths and back cover go to one column, and the bento to two, at 44rem."
+      },
+      {
+        "name": "medium",
+        "value": "max-width: 60rem",
+        "purpose": "Hair heading and clip stack."
+      },
+      {
+        "name": "header-bar",
+        "value": "max-width: 75rem, or max-aspect-ratio: 5/4"
+      },
+      {
+        "name": "portrait",
+        "value": "max-aspect-ratio: 1/1"
+      }
+    ],
+    "pictures": {
+      "source": "https://saekano.fandom.com/wiki/Category:Images_of_Megumi_Kato",
+      "licence": "None is licensed for reuse.",
+      "processing": "Small sources upscaled with Real-ESRGAN (realesrgan-x4plus-anime); cut-outs use BiRefNet mattes.",
+      "files": [
+        {
+          "file": "public/assets/megumi/cover.webp",
+          "wikiFileId": 3306,
+          "note": "The red ground #eb6170 is removed; it must only sit on jacket-red."
+        },
+        {
+          "file": "public/assets/megumi/hill.webp",
+          "wikiFileId": 2372
+        },
+        {
+          "file": "public/assets/megumi/hill-close.webp",
+          "wikiFileId": 2463
+        },
+        {
+          "file": "public/assets/megumi/hair-short.webp",
+          "wikiFileId": 2463
+        },
+        {
+          "file": "public/assets/megumi/hair-ponytail.webp",
+          "wikiFileId": 3490
+        },
+        {
+          "file": "public/assets/megumi/hair-long.webp",
+          "wikiFileId": 2394
+        },
+        {
+          "file": "public/assets/megumi/volume-7.webp",
+          "wikiFileId": 2394
+        },
+        {
+          "file": "public/assets/megumi/collection.webp",
+          "wikiFileId": 3307
+        },
+        {
+          "file": "public/assets/megumi/message.webp",
+          "wikiFileId": 3199
+        },
+        {
+          "file": "public/assets/megumi/sketch.webp",
+          "wikiFileId": 3200
+        }
+      ]
+    },
+    "focus": {
+      "value": "3px solid var(--ink), offset 3px",
+      "purpose": "No shadows anywhere. The outline colour follows the ground: --ink is white in the obi, plum in the header."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action style: crimson, square, bold label.",
+      "html": "<a class=\"ds-button\" href=\"#\">Go to the hill</a>",
+      "css": ".ds-button { display: inline-block; padding: 0.85rem 1.5rem 0.9rem; background: #d42a50; color: #ffffff; font-family: \"Zen Maru Megumi\", sans-serif; font-size: 1.125rem; font-weight: 700; line-height: 1.2; text-decoration: none; white-space: nowrap; border-radius: 0; transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-button:hover { background: #ffffff; color: #2b1430; } .ds-button:active { background: #fbd3de; color: #2b1430; } .ds-button:focus-visible { outline: 3px solid #2b1430; outline-offset: 3px; }"
+    },
+    {
+      "name": "Button on Red",
+      "kind": "button",
+      "refersTo": "button-on-red",
+      "description": "The button on the red back cover: plum so it stays visible on jacket red.",
+      "html": "<div class=\"ds-red\"><a class=\"ds-button-red\" href=\"#\">Meet her again</a></div>",
+      "css": ".ds-red { padding: 2rem; background: #eb6170; } .ds-button-red { display: inline-block; padding: 0.85rem 1.5rem 0.9rem; background: #2b1430; color: #ffffff; font-family: \"Zen Maru Megumi\", sans-serif; font-size: 1.125rem; font-weight: 700; line-height: 1.2; text-decoration: none; transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-button-red:hover { background: #ffffff; color: #2b1430; } .ds-button-red:focus-visible { outline: 3px solid #2b1430; outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "site-header",
+      "description": "Section links on the red jacket, underlined on hover.",
+      "html": "<header class=\"ds-header\"><nav class=\"ds-nav\"><a href=\"#\">The hill</a><a href=\"#\">Her hair</a><a href=\"#\">Pictures</a></nav></header>",
+      "css": ".ds-header { display: flex; align-items: center; height: 4.5rem; padding-inline: 1.5rem; background: #eb6170; color: #2b1430; font-family: \"Zen Maru Megumi\", sans-serif; } .ds-nav { display: flex; gap: 2rem; font-size: 1rem; font-weight: 700; } .ds-brand, .ds-nav a { padding-block: 0.5rem; color: inherit; text-decoration: underline 2px transparent; text-underline-offset: 0.35em; transition: text-decoration-color 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-brand:hover, .ds-nav a:hover { text-decoration-color: currentColor; } .ds-brand:focus-visible, .ds-nav a:focus-visible { outline: 3px solid #2b1430; outline-offset: 3px; }"
+    },
+    {
+      "name": "Obi Band",
+      "kind": "custom",
+      "description": "The plum paper band across the cover.",
+      "html": "<div class=\"ds-cover\"><div class=\"ds-obi\"><h1>You almost walked past her.</h1><p>Katou Megumi is so ordinary that a boy in her own class never noticed her.</p></div></div>",
+      "css": ".ds-cover { padding-top: 5rem; background: #eb6170; } .ds-obi { position: relative; display: grid; gap: 1rem; padding: 2rem 1.5rem 2.5rem; background: #3a1f47; color: #ffffff; font-family: \"Zen Maru Megumi\", sans-serif; } .ds-obi h1 { margin: 0; font-size: 2.5rem; font-family: \"Mochiy Pop Megumi\", sans-serif; font-weight: 400; line-height: 1.05; letter-spacing: -0.01em; } .ds-obi p { margin: 0; line-height: 1.45; }"
+    },
+    {
+      "name": "Plate",
+      "kind": "custom",
+      "refersTo": "plate",
+      "description": "Type over a picture, set on solid plum line boxes.",
+      "html": "<div class=\"ds-sky\"><h2><span class=\"ds-plate\">Look at the top of the hill.</span></h2></div>",
+      "css": ".ds-sky { padding: 2rem; background: #a9d8ef; font-family: \"Zen Maru Megumi\", sans-serif; } .ds-sky h2 { margin: 0; max-width: 12em; font-size: 2.5rem; font-family: \"Mochiy Pop Megumi\", sans-serif; font-weight: 400; line-height: 1.3; letter-spacing: -0.01em; } .ds-plate { padding: 0.12em 0.4em 0.16em; background: #2b1430; color: #ffffff; -webkit-box-decoration-break: clone; box-decoration-break: clone; }"
+    },
+    {
+      "name": "Hair Length Choice",
+      "kind": "chip",
+      "refersTo": "length-choice",
+      "description": "Three toggle buttons under the hair cut-outs; the pressed one is crimson.",
+      "html": "<div class=\"ds-lengths\"><button class=\"ds-length\" aria-pressed=\"true\"><span class=\"ds-length-name\">Short</span><span class=\"ds-length-when\">The day of the hill</span></button><button class=\"ds-length\" aria-pressed=\"false\"><span class=\"ds-length-name\">Ponytail</span><span class=\"ds-length-when\">Six months later</span></button></div>",
+      "css": ".ds-lengths { display: grid; grid-template-columns: repeat(2, 1fr); background: #ffffff; } .ds-length { display: grid; align-content: start; padding: 1.75rem 1.5rem 2.25rem; border: 0; border-radius: 0; background: #ffffff; color: #2b1430; font-family: \"Zen Maru Megumi\", sans-serif; text-align: left; cursor: pointer; transition: background-color 250ms cubic-bezier(0.16, 1, 0.3, 1), color 250ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-length:hover { background: color-mix(in oklab, #fbd3de 45%, #ffffff); } .ds-length[aria-pressed=\"true\"] { background: #d42a50; color: #ffffff; } .ds-length:focus-visible { outline: 3px solid #2b1430; outline-offset: -6px; } .ds-length[aria-pressed=\"true\"]:focus-visible { outline-color: #ffffff; } .ds-length-name { font-size: 2rem; font-family: \"Mochiy Pop Megumi\", sans-serif; font-weight: 400; line-height: 1.15; letter-spacing: -0.01em; } .ds-length-when { font-weight: 700; }"
+    },
+    {
+      "name": "Vertical Japanese",
+      "kind": "custom",
+      "refersTo": "vertical-ja",
+      "description": "Japanese artwork set vertically in Shippori; hidden from assistive technology, meaning given in English.",
+      "html": "<div class=\"ds-back\"><p class=\"ds-vertical\" lang=\"ja\" aria-hidden=\"true\">またね。</p><p>See you again.</p></div>",
+      "css": ".ds-back { display: flex; gap: 2rem; align-items: end; padding: 2rem; background: #eb6170; color: #2b1430; font-family: \"Zen Maru Megumi\", sans-serif; } .ds-vertical { margin: 0; font-family: \"Shippori Megumi\", serif; font-size: 3.5rem; font-weight: 500; line-height: 1; letter-spacing: 0.1em; writing-mode: vertical-rl; }"
+    },
+    {
+      "name": "Bento Grid",
+      "kind": "custom",
+      "description": "A plum heading tile and picture tiles on square cells, always completing the rectangle.",
+      "html": "<div class=\"ds-bento\"><div class=\"ds-bento-heading\">Give her the frame and she fills it.</div><button class=\"ds-tall\" aria-label=\"Picture\"></button><button class=\"ds-square\" aria-label=\"Picture\"></button><button aria-label=\"Picture\"></button><button aria-label=\"Picture\"></button></div>",
+      "css": ".ds-bento { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 5rem; grid-auto-flow: dense; gap: 0.75rem; padding: 1.5rem; background: #fbd3de; font-family: \"Zen Maru Megumi\", sans-serif; } .ds-bento-heading { grid-column: span 4; display: flex; align-items: end; padding: 1rem; background: #2b1430; color: #ffffff; font-size: 1.5rem; font-family: \"Mochiy Pop Megumi\", sans-serif; font-weight: 400; line-height: 1.16; } .ds-bento button { grid-column: span 2; border: 0; background: #f3a5ba; cursor: zoom-in; } .ds-bento .ds-tall { grid-row: span 3; } .ds-bento .ds-square { grid-row: span 2; } .ds-bento button:focus-visible { outline: 3px solid #2b1430; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Light-Novel Jacket",
+    "overview": "The page is a Japanese light-novel jacket for Megumi: red front cover, plum paper band (obi), the story inside, red back cover. She is the largest and clearest thing on every screen. Type is heavy, rounded and flat, lettered like anime packaging. Depth comes only from overlap: blossoms over her name, cut-outs over one colour, a band across the picture.",
+    "keyCharacteristics": [
+      "Flat jacket red on the front and back covers, in both themes.",
+      "Mochiy Pop lettering; Zen Maru Gothic for reading; Shippori Mincho only for vertical Japanese.",
+      "Square corners, no shadows.",
+      "One flat colour behind each cut-out.",
+      "The hill: a scroll zoom from a faceless figure to her face."
+    ],
+    "rules": [
+      {
+        "name": "The Jacket Stays Red Rule",
+        "body": "Dark theme changes paper, ink, band and hair tokens. The covers stay jacket red.",
+        "section": "colors"
+      },
+      {
+        "name": "The Japanese Is Artwork Rule",
+        "body": "Japanese set as artwork is marked `lang=\"ja\"`, hidden from assistive technology, and its meaning is given in English.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plate Rule",
+        "body": "Type over a picture sits on solid plum line boxes, never a scrim or gradient.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put one flat colour behind each cut-out.",
+      "**Do** keep cover.webp on jacket red, in both themes.",
+      "**Do** use only pictures from the [Saekano Wiki gallery](https://saekano.fandom.com/wiki/Category:Images_of_Megumi_Kato), by file page ID: cover 3306, hill 2372, hill-close and hair-short 2463, hair-ponytail 3490, hair-long and volume-7 2394, collection 3307, message 3199, sketch 3200. Small sources were upscaled with Real-ESRGAN (realesrgan-x4plus-anime); cut-outs use BiRefNet mattes. None is licensed for reuse."
+    ],
+    "donts": [
+      "**Don't** cover her face.",
+      "**Don't** redraw or generate her.",
+      "**Don't** use shadows, rounded cards, or small labels above headings.",
+      "**Don't** let Japanese text carry meaning alone; give it in English."
+    ]
+  }
+}
