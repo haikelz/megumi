@@ -4,15 +4,66 @@ import "@/styles/global.css";
 interface Props {
   title: string;
   description: string;
-  url: string;
 }
 
-const { title, description, url } = Astro.props;
+const { title, description } = Astro.props;
 
-const ogImagePath = "/og.jpg";
-const ogImageUrl = `${url}${ogImagePath}`;
+const url = String(new URL("/", Astro.site));
+const ogImageUrl = String(new URL("/og.jpg", Astro.site));
 const ogImageDimensions = { width: 1200, height: 630 };
 const ogImageAlt = "Katou Megumi in her school uniform among white cherry blossoms, on a red ground";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": `${url}#website`,
+      "@type": "WebSite",
+      alternateName: "Megumi Kato",
+      inLanguage: "en",
+      name: "Katou Megumi",
+      url,
+    },
+    {
+      "@id": `${url}#webpage`,
+      "@type": "WebPage",
+      about: { "@id": `${url}#megumi` },
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": `${url}#website` },
+      mentions: { "@id": `${url}#saekano` },
+      name: title,
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        height: String(ogImageDimensions.height),
+        url: ogImageUrl,
+        width: String(ogImageDimensions.width),
+      },
+      url,
+    },
+    {
+      "@id": `${url}#saekano`,
+      "@type": "TVSeries",
+      character: {
+        "@id": `${url}#megumi`,
+        "@type": "Person",
+        alternateName: ["Katou Megumi", "Megumi Katou", "加藤恵"],
+        description:
+          "The heroine of Saekano, so ordinary that her own classmate never noticed her.",
+        image: `${url}assets/megumi/collection.webp`,
+        name: "Megumi Kato",
+        sameAs: [
+          "https://saekano.fandom.com/wiki/Megumi_Kato",
+          "https://myanimelist.net/character/90181/Megumi_Katou",
+          "https://anilist.co/character/88748/Megumi-Katou",
+        ],
+      },
+      name: "Saekano: How to Raise a Boring Girlfriend",
+      sameAs:
+        "https://myanimelist.net/anime/23277/Saenai_Heroine_no_Sodatekata",
+    },
+  ],
+};
 ---
 
 <html lang="en">
@@ -21,7 +72,7 @@ const ogImageAlt = "Katou Megumi in her school uniform among white cherry blosso
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href={url} />
 
     <!-- Open Graph -->
@@ -57,39 +108,11 @@ const ogImageAlt = "Katou Megumi in her school uniform among white cherry blosso
     <meta name="generator" content={Astro.generator} />
     <link rel="sitemap" href="/sitemap.xml" />
 
-    <!-- Structured Data: WebSite + ProfilePage + Person -->
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebSite",
-          "name": "Katou Megumi",
-          "url": url,
-          "description": description,
-          "inLanguage": "en",
-        },
-        {
-          "@type": "ProfilePage",
-          "url": url,
-          "name": title,
-          "description": description,
-          "about": {
-            "@type": "Person",
-            "name": "Megumi Kato",
-            "alternateName": "Katou Megumi",
-            "description": "The heroine of Saenai Heroine no Sodatekata, so ordinary that her own classmate never noticed her.",
-            "image": `${url}/assets/megumi/collection.webp`,
-          },
-          "primaryImageOfPage": {
-            "@type": "ImageObject",
-            "url": ogImageUrl,
-            "width": String(ogImageDimensions.width),
-            "height": String(ogImageDimensions.height),
-          },
-        },
-      ],
-    })}>
-    </script>
+    <script
+      is:inline
+      set:html={JSON.stringify(structuredData)}
+      type="application/ld+json"
+    />
 
     <script is:inline>
       const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");

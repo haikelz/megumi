@@ -7,7 +7,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://mbakmegumi.ekel.dev",
+  site: "https://megumi.ekel.dev",
   integrations: [react()],
   output: "static",
   devToolbar: {
