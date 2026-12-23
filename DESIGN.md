@@ -204,7 +204,7 @@ Square corners everywhere (0px). The only curves are hers, the blossoms' and the
 - **Hair lengths:** three buttons under three cut-outs; the chosen one is crimson and its figure moves to the centre.
 - **Bento tile:** a picture button, cropped to its cells and focused on her face. It grows 3% inside its frame on hover and opens uncropped in the lightbox, with no visible description.
 - **Logo:** `public/logo.svg`, the 恵 from the title in plum on jacket red, its last stroke a white cherry petal. It sits in the header and is the favicon and touch icon.
-- **Share image:** `public/og.jpg`, 1200 by 630: the name set vertically like a book spine, the cover picture, the headline on plates below her chin.
+- **Share image:** `public/og-megumi.jpg`, 1200 by 630: a still of her pouting in episode 6 (wiki file `Saenai_Heroine_no_Sodatekata_-_Ep_6_-_15.png`), with no lettering. The bottom edge is trimmed to fit.
 - **Facts:** a two-column list on the back cover, bold labels.
 - **Motion:** `src/scripts/motion.ts` (GSAP). The cover name is written stroke by stroke and the band wipes on. Petals fall with the scroll on both covers. The hill zooms, then a slit opens on her. Scroll grows her hair. 加藤恵 enlarges until 恵 is a window onto the clip. Bento tiles open like shutters from four sides. The sketch draws itself in. States change in 200 to 250ms. With reduced motion nothing moves, the hill becomes two stills and the clip stays on its poster.
 
