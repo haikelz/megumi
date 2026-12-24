@@ -1304,6 +1304,68 @@ main {
   background: var(--blossom);
 }
 
+.search-history {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 1.25rem;
+  align-items: start;
+  justify-content: space-between;
+  min-width: 0;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  line-height: 2.75rem;
+  white-space: nowrap;
+}
+
+.search-history[hidden] {
+  display: none;
+}
+
+.search-history ul {
+  display: flex;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  overflow-x: auto;
+  scrollbar-color: var(--white) transparent;
+  scrollbar-width: thin;
+}
+
+.search-history li {
+  flex: none;
+}
+
+.search-history a {
+  display: block;
+  max-width: 14rem;
+  padding-inline: 0.9rem;
+  overflow: hidden;
+  background: var(--plum);
+  text-overflow: ellipsis;
+  transition: background-color 200ms var(--out), color 200ms var(--out);
+}
+
+.search-history a:hover {
+  background: var(--blossom);
+  color: var(--plum);
+}
+
+.search-history a:focus-visible {
+  outline-offset: -3px;
+}
+
+.search-history button {
+  flex: none;
+  font-weight: 700;
+  text-decoration: underline 2px;
+  text-underline-offset: 0.35em;
+  transition: color 200ms var(--out);
+}
+
+.search-history button:hover {
+  color: var(--blossom);
+}
+
 .search-status {
   grid-column: 1 / -1;
 }

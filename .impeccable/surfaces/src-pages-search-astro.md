@@ -15,7 +15,7 @@ OWN-WORLD: Inherited from the homepage: jacket red ground, plum band, crimson ac
 
 STORY: 見つけて means "find me". The headline says it in English and opens the field to anything else. Typing inks the four letters in plum, one by one.
 
-FIRST VIEWPORT: The whole page. Megumi in the centre, two vertical columns of lettering beside her (one row above her on narrow and portrait screens), the band with the headline and the focused field below. No scroll from 320 by 568 up.
+FIRST VIEWPORT: The whole page. Megumi in the centre, two vertical columns of lettering beside her (one row above her on narrow and portrait screens), the band with the headline, the focused field and a row of past searches below. No scroll from 320 by 568 up.
 
 FORM: seed: none. The owner asked for the same anime graphic design as the homepage.
 

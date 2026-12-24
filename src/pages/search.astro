@@ -31,6 +31,7 @@ import Layout from "@/layout/Layout.astro";
         <input
           aria-label="Search Google"
           autocapitalize="none"
+          autocomplete="off"
           autofocus
           class="search-field"
           enterkeyhint="search"
@@ -41,15 +42,23 @@ import Layout from "@/layout/Layout.astro";
           type="text"
         />
         <button class="button" type="submit">Search Google</button>
+        <div class="search-history" hidden>
+          <ul aria-label="Recent searches"></ul>
+          <button type="button">Clear history</button>
+        </div>
         <p class="search-status" role="status"></p>
       </form>
     </div>
   </main>
   <script data-cfasync="false" is:inline>
+    const HISTORY_KEY = "search-history";
+    const HISTORY_LIMIT = 50;
     const form = document.querySelector(".search-form");
     const field = form.elements.q;
     const letters = document.querySelectorAll(".search-lettering span");
-    const connection = form.querySelector(".search-status");
+    const message = form.querySelector(".search-status");
+    const historyRow = form.querySelector(".search-history");
+    const historyList = historyRow.querySelector("ul");
 
     function inkLetters() {
       letters.forEach((letter, index) =>
@@ -57,24 +66,92 @@ import Layout from "@/layout/Layout.astro";
       );
     }
 
+    function readHistory() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(HISTORY_KEY));
+        return Array.isArray(saved)
+          ? saved.filter((query) => typeof query === "string")
+          : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveSearch(query) {
+      if (!query) return;
+      const older = readHistory().filter((saved) => saved !== query);
+      localStorage.setItem(
+        HISTORY_KEY,
+        JSON.stringify([query, ...older].slice(0, HISTORY_LIMIT)),
+      );
+    }
+
+    function createHistoryItem(query) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = `${form.action}?${new URLSearchParams({ q: query })}`;
+      link.textContent = query;
+      link.addEventListener("click", (event) => {
+        if (!navigator.onLine) {
+          field.value = query;
+          showField();
+          field.focus();
+        }
+        search(event, query);
+      });
+      item.append(link);
+      return item;
+    }
+
+    function showHistory() {
+      const typed = field.value.trim().toLowerCase();
+      const queries = readHistory();
+      const matches = queries.filter((query) =>
+        query.toLowerCase().includes(typed),
+      );
+      historyRow.hidden = queries.length === 0;
+      historyList.replaceChildren(...matches.map(createHistoryItem));
+    }
+
+    function clearHistory() {
+      localStorage.removeItem(HISTORY_KEY);
+      showHistory();
+      message.textContent = "History cleared.";
+      field.focus();
+    }
+
+    function showField() {
+      inkLetters();
+      showHistory();
+    }
+
     function showConnection() {
-      connection.textContent = navigator.onLine
+      message.textContent = navigator.onLine
         ? ""
         : "You’re offline. You can type here, but Google needs a connection.";
     }
 
-    function holdOfflineSearch(event) {
-      if (navigator.onLine) return;
+    function search(event, query) {
+      if (navigator.onLine) {
+        saveSearch(query);
+        return;
+      }
+
       event.preventDefault();
-      connection.textContent =
+      message.textContent =
         "Still offline. Your search stays here until you’re connected.";
     }
 
     showConnection();
-    field.addEventListener("input", inkLetters);
-    form.addEventListener("submit", holdOfflineSearch);
+    showField();
+    field.addEventListener("input", showField);
+    form.addEventListener("submit", (event) =>
+      search(event, field.value.trim()),
+    );
+    historyRow.querySelector("button").addEventListener("click", clearHistory);
     window.addEventListener("offline", showConnection);
     window.addEventListener("online", showConnection);
-    window.addEventListener("pageshow", inkLetters);
+    window.addEventListener("pageshow", showField);
+    window.addEventListener("storage", showHistory);
   </script>
 </Layout>
