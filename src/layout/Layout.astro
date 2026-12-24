@@ -110,6 +110,7 @@ const structuredData = {
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
 
     <!-- Theme Color -->
     <meta name="theme-color" content="#eb6170" />
@@ -127,7 +128,7 @@ const structuredData = {
       )
     }
 
-    <script is:inline>
+    <script data-cfasync="false" is:inline>
       const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
       const applyTheme = () => {
         const stored = localStorage.getItem("theme");
@@ -138,6 +139,13 @@ const structuredData = {
       applyTheme();
       mediaQuery.addEventListener("change", applyTheme);
     </script>
+    {
+      import.meta.env.PROD && (
+        <script data-cfasync="false" is:inline>
+          navigator.serviceWorker?.register("/sw.js");
+        </script>
+      )
+    }
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to the main content</a>

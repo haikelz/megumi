@@ -24,6 +24,8 @@ The page argues one idea about one character: she is easy to overlook, then impo
 
 - Static Astro site at https://megumi.ekel.dev, served by nginx from a Docker image.
 - One page: cover, the hill (scroll-driven), her hair (three lengths, chosen by scroll or click), a clip with a quote, a bento grid of pictures, back cover with four facts, and an image lightbox. Plus a 404 and a 500 page.
+- `/search`: a Google search page made to be Haikel's Firefox homepage. It sends the query straight to Google and must open without a connection.
+- Installable web app that opens at `/search/`. The build writes `sw.js`, which saves the search page's files on the first visit to any page. Other pages open offline once they have been visited with the worker running.
 - System, light, and dark themes.
 - Copy is in English. Japanese appears as artwork and always has an English equivalent beside it.
 

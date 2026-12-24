@@ -378,7 +378,8 @@ main {
   }
 
   .cover,
-  .error {
+  .error,
+  .search {
     --bar: 4rem;
   }
 
@@ -1100,14 +1101,16 @@ main {
   }
 }
 
-.error {
+.error,
+.search {
   display: grid;
   grid-template-rows: minmax(18rem, 1fr) auto;
   min-height: calc(100svh - var(--bar, 0rem));
   background: var(--jacket);
 }
 
-.error-stage {
+.error-stage,
+.search-stage {
   position: relative;
   overflow: clip;
   container-type: size;
@@ -1125,7 +1128,8 @@ main {
   white-space: nowrap;
 }
 
-.error .obi {
+.error .obi,
+.search .obi {
   position: relative;
   inset: auto;
   padding-block: 2.25rem 2.5rem;
@@ -1197,6 +1201,150 @@ main {
   }
   to {
     opacity: 0;
+  }
+}
+
+.search {
+  grid-template-rows: minmax(8rem, 1fr) auto;
+}
+
+.search-stage > * {
+  --clear: calc(4.5rem - var(--bar, 0rem));
+  --top: 1.5rem;
+  /* Taller than the space it gets, so the band covers the cut at her waist. */
+  --tall: calc((100cqh - var(--top)) * 1.17);
+  --wide: calc(var(--tall) * 0.763);
+}
+
+.search-art {
+  position: absolute;
+  top: var(--top);
+  left: 50%;
+  width: var(--wide);
+  height: var(--tall);
+  translate: -50%;
+}
+
+.search-lettering {
+  --letter: min(
+    (100cqh - var(--clear) - 1.5rem) / 2,
+    (100cqw - var(--wide)) / 2
+  );
+  position: absolute;
+  inset: var(--clear) 0 0;
+  display: grid;
+  grid-template-columns: var(--letter) var(--wide) var(--letter);
+  align-content: center;
+  justify-content: center;
+  color: var(--white);
+  font-family: var(--display);
+  font-size: var(--letter);
+  line-height: 1;
+}
+
+/* Vertical Japanese reads from the right column to the left. */
+.search-lettering span {
+  grid-column: 3;
+  transition: color 200ms var(--out);
+}
+
+.search-lettering span:nth-child(n + 3) {
+  grid-column: 1;
+}
+
+.search-lettering span:nth-child(odd) {
+  grid-row: 1;
+}
+
+.search-lettering span:nth-child(even) {
+  grid-row: 2;
+}
+
+.search-lettering .is-found {
+  color: var(--plum);
+}
+
+.search .obi {
+  grid-template-columns: max-content minmax(0, 60rem);
+  justify-content: space-between;
+  animation: none;
+}
+
+.search h1 {
+  max-width: 9em;
+  font-size: clamp(1.5rem, 3.4cqw, 4rem);
+}
+
+.search-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.search-field {
+  min-width: 0;
+  height: 4rem;
+  padding-inline: 1.25rem;
+  background: var(--white);
+  color: var(--plum);
+  font-size: 1.25rem;
+  caret-color: var(--crimson);
+}
+
+.search-field::placeholder {
+  color: color-mix(in oklab, var(--plum) 72%, var(--white));
+  opacity: 1;
+}
+
+.search-field:focus-visible {
+  outline-color: var(--crimson);
+  outline-offset: -3px;
+}
+
+.search .button:hover {
+  background: var(--blossom);
+}
+
+.search-status {
+  grid-column: 1 / -1;
+}
+
+.search-status:not(:empty) {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 44rem), (max-aspect-ratio: 5/4) {
+  .search .obi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .search h1 {
+    font-size: clamp(1.5rem, 7.6cqw, 3.5rem);
+  }
+
+  .search-stage > * {
+    --letter: min(23.5cqw, 26cqh);
+    --top: calc(var(--letter) * 0.85);
+  }
+
+  .search-lettering {
+    inset: 0;
+    grid-template-columns: repeat(4, var(--letter));
+    align-content: start;
+  }
+
+  .search-lettering span:nth-child(n) {
+    grid-row: 1;
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 30rem) {
+  .search-form {
+    grid-template-columns: 1fr;
+  }
+
+  .search .button {
+    height: 3.5rem;
   }
 }
 

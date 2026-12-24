@@ -1,0 +1,80 @@
+---
+import Layout from "@/layout/Layout.astro";
+---
+
+<Layout
+  description="Search Google from a page that opens with or without a connection."
+  isIndexed={false}
+  title="Search | Katou Megumi"
+>
+  <header class="site-header">
+    <a class="site-logo" href="/">
+      <img alt="Katou Megumi" height="256" src="/logo.svg" width="256" />
+    </a>
+  </header>
+  <main class="search" id="main-content" tabindex="-1">
+    <div class="search-stage">
+      <p aria-hidden="true" class="search-lettering" lang="ja">
+        <span>見</span><span>つ</span><span>け</span><span>て</span>
+      </p>
+      <img
+        alt="An ink drawing of Megumi in a beret, smiling and holding out a pair of glasses"
+        class="search-art"
+        height="1324"
+        src="/assets/megumi/search.webp"
+        width="1010"
+      />
+    </div>
+    <div class="obi">
+      <h1>Find me, or anything else.</h1>
+      <form action="https://www.google.com/search" class="search-form" role="search">
+        <input
+          aria-label="Search Google"
+          autocapitalize="none"
+          autofocus
+          class="search-field"
+          enterkeyhint="search"
+          name="q"
+          placeholder="What are you looking for?"
+          required
+          spellcheck="false"
+          type="text"
+        />
+        <button class="button" type="submit">Search Google</button>
+        <p class="search-status" role="status"></p>
+      </form>
+    </div>
+  </main>
+  <script data-cfasync="false" is:inline>
+    const form = document.querySelector(".search-form");
+    const field = form.elements.q;
+    const letters = document.querySelectorAll(".search-lettering span");
+    const connection = form.querySelector(".search-status");
+
+    function inkLetters() {
+      letters.forEach((letter, index) =>
+        letter.classList.toggle("is-found", index < field.value.length),
+      );
+    }
+
+    function showConnection() {
+      connection.textContent = navigator.onLine
+        ? ""
+        : "You’re offline. You can type here, but Google needs a connection.";
+    }
+
+    function holdOfflineSearch(event) {
+      if (navigator.onLine) return;
+      event.preventDefault();
+      connection.textContent =
+        "Still offline. Your search stays here until you’re connected.";
+    }
+
+    showConnection();
+    field.addEventListener("input", inkLetters);
+    form.addEventListener("submit", holdOfflineSearch);
+    window.addEventListener("offline", showConnection);
+    window.addEventListener("online", showConnection);
+    window.addEventListener("pageshow", inkLetters);
+  </script>
+</Layout>

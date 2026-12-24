@@ -1,0 +1,22 @@
+{
+  "background_color": "#eb6170",
+  "description": "A fan page for Megumi Kato, with a search page that opens offline.",
+  "display": "standalone",
+  "icons": [
+    { "sizes": "192x192", "src": "/icon-192.png", "type": "image/png" },
+    { "sizes": "512x512", "src": "/icon-512.png", "type": "image/png" },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "/icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": "/",
+  "lang": "en",
+  "name": "Katou Megumi",
+  "scope": "/",
+  "short_name": "Megumi",
+  "start_url": "/search/",
+  "theme_color": "#eb6170"
+}
