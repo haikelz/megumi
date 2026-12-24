@@ -377,7 +377,8 @@ main {
     margin-right: auto;
   }
 
-  .cover {
+  .cover,
+  .error {
     --bar: 4rem;
   }
 
@@ -1096,6 +1097,106 @@ main {
     margin-top: 2.5rem;
     margin-left: calc(-1 * var(--gutter));
     justify-self: start;
+  }
+}
+
+.error {
+  display: grid;
+  grid-template-rows: minmax(18rem, 1fr) auto;
+  min-height: calc(100svh - var(--bar, 0rem));
+  background: var(--jacket);
+}
+
+.error-stage {
+  position: relative;
+  overflow: clip;
+  container-type: size;
+}
+
+.error-stage > * {
+  --tall: min(94cqh, 100cqw);
+}
+
+.error-code {
+  position: absolute;
+  color: var(--white);
+  font-family: var(--display);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.error .obi {
+  position: relative;
+  inset: auto;
+  padding-block: 2.25rem 2.5rem;
+}
+
+.error[data-code="404"] {
+  --hair-shade: var(--plum);
+}
+
+.error[data-code="404"] .error-code {
+  bottom: calc(var(--tall) * 0.12);
+  left: 50%;
+  font-size: min(43cqw, 86cqh);
+  translate: -50%;
+}
+
+.error[data-code="500"] .error-code {
+  top: 54%;
+  left: var(--gutter);
+  /* Fits the three digits into the width her picture leaves free. */
+  font-size: min(80cqh, (100cqw - 120cqh - var(--gutter)) / 2);
+  translate: 0 -50%;
+}
+
+.error-art {
+  position: absolute;
+  top: 0;
+  right: -12cqh;
+  width: auto;
+  height: 100%;
+}
+
+@media (max-width: 44rem), (max-aspect-ratio: 5/4) {
+  .error[data-code="404"] .error-code {
+    bottom: calc(var(--tall) * 0.5);
+  }
+
+  /* The still ends at her beret and neck, so the stage takes its height. */
+  .error[data-code="500"] {
+    grid-template-rows: 88vw 1fr;
+  }
+
+  .error[data-code="500"] .error-code {
+    display: none;
+  }
+
+  .error[data-code="500"] .obi {
+    align-content: center;
+  }
+
+  .error-art {
+    right: -9vw;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .error .figure img {
+    animation: overlook 700ms var(--out) 1100ms reverse backwards;
+  }
+
+  .error .figure-shade {
+    animation: overlook 300ms linear 1800ms backwards;
+  }
+}
+
+@keyframes overlook {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
   }
 }
 

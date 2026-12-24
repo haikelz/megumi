@@ -205,6 +205,7 @@ Square corners everywhere (0px). The only curves are hers, the blossoms' and the
 - **Bento tile:** a picture button, cropped to its cells and focused on her face. It grows 3% inside its frame on hover and opens uncropped in the lightbox, with no visible description.
 - **Logo:** `public/logo.svg`, the 恵 from the title in plum on jacket red, its last stroke a white cherry petal. It sits in the header and is the favicon and touch icon.
 - **Share image:** `public/og-megumi.jpg`, 1200 by 630: a still of her pouting in episode 6 (wiki file `Saenai_Heroine_no_Sodatekata_-_Ep_6_-_15.png`), with no lettering. The bottom edge is trimmed to fit.
+- **Error pages:** `404.astro` and `500.astro` share `error-page.astro`: jacket red, the code in white display type, a cut-out, and the band with one action. On 404 she stands in front of the zero as a plum silhouette, then appears. On 500 she pouts beside the code, which is hidden on narrow and portrait screens. Both are `noindex`.
 - **Facts:** a two-column list on the back cover, bold labels.
 - **Motion:** `src/scripts/motion.ts` (GSAP). The cover name is written stroke by stroke and the band wipes on. Petals fall with the scroll on both covers. The hill zooms, then a slit opens on her. Scroll grows her hair. 加藤恵 enlarges until 恵 is a window onto the clip. Bento tiles open like shutters from four sides. The sketch draws itself in. States change in 200 to 250ms. With reduced motion nothing moves, the hill becomes two stills and the clip stays on its poster.
 
@@ -213,7 +214,7 @@ Square corners everywhere (0px). The only curves are hers, the blossoms' and the
 ### Do:
 - **Do** put one flat colour behind each cut-out.
 - **Do** keep cover.webp on jacket red, in both themes.
-- **Do** use only pictures from the [Saekano Wiki gallery](https://saekano.fandom.com/wiki/Category:Images_of_Megumi_Kato), by file page ID: cover 3306, hill 2372, hill-close and hair-short 2463, hair-ponytail 3490, hair-long and volume-7 2394, collection 3307, message 3199, sketch 3200, fist 3484, classroom 3489, aquarium 2388, profile 3274, glasses 2349, bookshelf 3485, night 3488, controller 3467. The last eight come from the wiki's 300px previews. Small sources were upscaled with Real-ESRGAN (realesrgan-x4plus-anime); cut-outs start from BiRefNet mattes, and the hair cut-outs also have their old ground colour removed from the edges. None is licensed for reuse.
+- **Do** use only pictures from the [Saekano Wiki gallery](https://saekano.fandom.com/wiki/Category:Images_of_Megumi_Kato), by file page ID: cover 3306, hill 2372, hill-close and hair-short 2463, hair-ponytail 3490, hair-long and volume-7 2394, collection 3307, message 3199, sketch 3200, fist 3484, classroom 3489, aquarium 2388, profile 3274, glasses 2349, bookshelf 3485, night 3488, controller 3467. The 500 page's `pout` is cut from the same episode 6 still as the share image. The eight from fist to controller come from the wiki's 300px previews. Small sources were upscaled with Real-ESRGAN (realesrgan-x4plus-anime); cut-outs start from BiRefNet mattes, and the hair cut-outs also have their old ground colour removed from the edges. None is licensed for reuse.
 
 ### Don't:
 - **Don't** cover her face.

@@ -1,0 +1,19 @@
+---
+import ErrorPage from "@/components/error-page.astro";
+---
+
+<ErrorPage
+  action={{ href: "", label: "Try again" }}
+  code="500"
+  copy="Error 500: the problem is on this site, not on your side. Wait a moment, then try again."
+  heading="Something broke. She noticed."
+  title="Something broke (500) | Katou Megumi"
+>
+  <img
+    alt="Megumi in a white beret, pouting and looking to the side"
+    class="error-art"
+    height="1080"
+    src="/assets/megumi/pout.webp"
+    width="1433"
+  />
+</ErrorPage>

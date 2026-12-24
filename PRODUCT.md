@@ -23,7 +23,7 @@ The page argues one idea about one character: she is easy to overlook, then impo
 ## Capabilities and Constraints
 
 - Static Astro site at https://megumi.ekel.dev, served by nginx from a Docker image.
-- One page: cover, the hill (scroll-driven), her hair (three lengths, chosen by scroll or click), a clip with a quote, a bento grid of pictures, back cover with four facts, and an image lightbox.
+- One page: cover, the hill (scroll-driven), her hair (three lengths, chosen by scroll or click), a clip with a quote, a bento grid of pictures, back cover with four facts, and an image lightbox. Plus a 404 and a 500 page.
 - System, light, and dark themes.
 - Copy is in English. Japanese appears as artwork and always has an English equivalent beside it.
 

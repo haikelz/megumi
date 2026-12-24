@@ -1,0 +1,34 @@
+---
+import Layout from "@/layout/Layout.astro";
+
+type Props = {
+  readonly action: { readonly href: string; readonly label: string };
+  readonly code: "404" | "500";
+  readonly copy: string;
+  readonly heading: string;
+  readonly title: string;
+};
+
+const { action, code, copy, heading, title } = Astro.props;
+---
+
+<Layout description={copy} isIndexed={false} title={title}>
+  <header class="site-header">
+    <a class="site-logo" href="/">
+      <img alt="Katou Megumi" height="256" src="/logo.svg" width="256" />
+    </a>
+  </header>
+  <main class="error" data-code={code} id="main-content" tabindex="-1">
+    <div class="error-stage">
+      <p aria-hidden="true" class="error-code">{code}</p>
+      <slot />
+    </div>
+    <div class="obi">
+      <h1>{heading}</h1>
+      <div class="obi-pitch">
+        <p>{copy}</p>
+        <a class="button" href={action.href}>{action.label}</a>
+      </div>
+    </div>
+  </main>
+</Layout>
