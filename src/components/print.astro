@@ -1,0 +1,24 @@
+---
+type Props = {
+  readonly alt: string;
+  readonly height: number;
+  readonly src: string;
+  readonly width: number;
+};
+
+const { alt, height, src, width } = Astro.props;
+---
+
+<span class="print">
+  <span class="print-ink">
+    <img alt="" height={height} loading="lazy" src={src} width={width} />
+  </span>
+  <img
+    alt={alt}
+    class="print-colour"
+    height={height}
+    loading="lazy"
+    src={src}
+    width={width}
+  />
+</span>

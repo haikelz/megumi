@@ -23,7 +23,7 @@ The page argues one idea about one character: she is easy to overlook, then impo
 ## Capabilities and Constraints
 
 - Static Astro site at https://megumi.ekel.dev, served by nginx from a Docker image.
-- One page: cover, the hill (scroll-driven), her hair (three lengths, chosen by scroll or click), a clip with a quote, a bento grid of pictures, back cover with four facts, and an image lightbox. Plus a 404 and a 500 page.
+- One page: cover with four facts, the hill (scroll-driven), her hair (three lengths, chosen by scroll or click), a clip with a quote, a bento grid of pictures, a closing poster, and an image lightbox. Plus a 404 and a 500 page.
 - `/search`: a Google search page made to be Haikel's Firefox homepage. It sends the query straight to Google and must open without a connection. The last 50 searches are kept in that browser's local storage under `search-history`, never sent anywhere by the site, and can be cleared on the page. Browser autocomplete is off for the field, so clearing leaves no second copy in the browser's form history.
 - Installable web app that opens at `/search/`. The build writes `sw.js`, which saves the search page's files on the first visit to any page. Other pages open offline once they have been visited with the worker running.
 - System, light, and dark themes.

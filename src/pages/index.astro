@@ -1,7 +1,9 @@
 ---
+import { NAME_STROKES } from "@/components/name-strokes";
 import NameWindow from "@/components/name-window.astro";
 import Name from "@/components/name.astro";
 import Petals from "@/components/petals.astro";
+import Print from "@/components/print.astro";
 import Layout from "@/layout/Layout.astro";
 import { Monitor, Moon, Sun } from "lucide-react";
 
@@ -52,6 +54,18 @@ const BACK_PETALS = [
 
 const PICTURES = [
   {
+    alt: "An ink drawing of Megumi in a striped top, lying down and holding her phone",
+    size: [1600, 1112],
+    src: "message",
+    tile: "large",
+  },
+  {
+    alt: "Megumi in a brown hat, on the phone beside a seal at the aquarium",
+    size: [1200, 676],
+    src: "aquarium",
+    tile: "large",
+  },
+  {
     alt: "Megumi with long hair in her school uniform, looking over her shoulder among falling petals",
     size: [1200, 1826],
     src: "volume-7",
@@ -74,18 +88,6 @@ const PICTURES = [
     size: [1200, 676],
     src: "classroom",
     tile: "small",
-  },
-  {
-    alt: "An ink drawing of Megumi in a striped top, lying down and holding her phone",
-    size: [1600, 1112],
-    src: "message",
-    tile: "large",
-  },
-  {
-    alt: "Megumi in a brown hat, on the phone beside a seal at the aquarium",
-    size: [1200, 676],
-    src: "aquarium",
-    tile: "large",
   },
   {
     alt: "An ink drawing of Megumi in profile, wearing a straw hat against a black ground",
@@ -124,7 +126,7 @@ const PICTURES = [
   description="A fan page for Megumi Kato (加藤恵), the Saekano heroine her own classmate never noticed. See the hill, her three hair lengths, and 11 pictures of her."
   title="Katou Megumi (Megumi Kato) from Saekano | Fan page"
 >
-  <header class="site-header">
+  <header class="site-header is-paper">
     <a class="site-logo" href="#cover">
       <img alt="Katou Megumi" height="256" src="/logo.svg" width="256" />
     </a>
@@ -146,28 +148,56 @@ const PICTURES = [
   </header>
   <main id="main-content" tabindex="-1">
     <section class="cover" id="cover">
-      <Name />
+      <div class="cover-still">
+        <Print
+          alt="Megumi talking in front of the classroom windows at sunset"
+          height={676}
+          src="/assets/megumi/classroom.webp"
+          width={1200}
+        />
+      </div>
+      <div class="cover-field"></div>
       <Petals petals={COVER_PETALS} />
       <img
         alt="Megumi in her school uniform, looking at you from among white cherry blossoms"
         class="cover-art"
         fetchpriority="high"
         height="2200"
-        sizes="(max-width: 44rem) 145vw, (max-aspect-ratio: 5/4) 145vw, 75vw"
+        sizes="(max-width: 44rem) 124vw, (max-aspect-ratio: 5/4) 124vw, 74vw"
         src="/assets/megumi/cover.webp"
         srcset="/assets/megumi/cover-1100.webp 1100w, /assets/megumi/cover-1650.webp 1650w, /assets/megumi/cover.webp 2200w"
         width="2200"
       />
-      <div class="obi">
-        <Name />
-        <h1>You almost walked past Katou Megumi.</h1>
-        <div class="obi-pitch">
-          <p>
-            She is the heroine of the anime Saekano, and so ordinary that a boy
-            in her own class never noticed her. Look again.
-          </p>
-          <a class="button" href="#hill">Go to the hill</a>
+      <Name />
+      <h1>
+        <span>You almost</span>
+        <span>walked past</span>
+        <span>Katou Megumi.</span>
+      </h1>
+      <dl class="cover-facts">
+        <div>
+          <dt>Birthday</dt>
+          <dd>September 23</dd>
         </div>
+        <div>
+          <dt>School</dt>
+          <dd>Toyogasaki Academy</dd>
+        </div>
+        <div>
+          <dt>Voice</dt>
+          <dd>Kiyono Yasuno</dd>
+        </div>
+        <div>
+          <dt>Series</dt>
+          <dd>Saekano: How to Raise a Boring Girlfriend</dd>
+        </div>
+      </dl>
+      <div class="cover-pitch">
+        <p>
+          She is the heroine of the anime Saekano, and so ordinary that a boy in
+          her own class never noticed her. Look again.
+        </p>
+        <a class="button" href="#hill">Go to the hill</a>
       </div>
     </section>
     <section class="hill" id="hill">
@@ -189,48 +219,66 @@ const PICTURES = [
             width="2240"
           />
         </div>
+        <canvas aria-hidden="true" class="hill-screen"></canvas>
         <div class="hill-before">
-          <h2><span class="plate">Look at the top of the hill.</span></h2>
+          <h2 class="steps">
+            <span>Look at</span>
+            <span>the top of</span>
+            <span>the hill.</span>
+          </h2>
           <p>
-            <span class="plate">
-              The wind has just taken a girl’s white beret. A boy named Tomoya
-              catches it, and calls it fate.
-            </span>
+            The wind has just taken a girl’s white beret. A boy named Tomoya
+            catches it, and calls it fate.
           </p>
         </div>
         <div class="hill-after">
           <p aria-hidden="true" class="hill-fate" lang="ja">
             <span>運命の人は、</span><span>同じクラスだった。</span>
           </p>
-          <p>
-            <span class="plate">
-              She is in his class. She has been since first year.
-            </span>
-          </p>
+          <p>She is in his class. She has been since first year.</p>
         </div>
       </div>
     </section>
     <section class="hair" id="hair">
       <div class="hair-heading">
-        <h2>Her hair tells you how long you’ve been looking.</h2>
+        <h2>
+          <span>Her hair tells you how</span>
+          <span class="hair-long">long</span>
+          <span>you’ve been looking.</span>
+        </h2>
         <p>
           Megumi starts growing it out the day of the hill. Choose a length.
         </p>
       </div>
       <div class="hair-track">
         <div class="hair-pin">
-          <div class="hair-stage">
+          <div class="hair-stage" data-length="short">
+            {
+              LENGTHS.map((length) => (
+                <svg
+                  aria-hidden="true"
+                  class="hair-word"
+                  data-length={length.id}
+                  preserveAspectRatio="none"
+                  viewBox="0 0 300 80"
+                >
+                  <text lengthAdjust="spacingAndGlyphs" textLength="300" y="80">
+                    {length.name}
+                  </text>
+                </svg>
+              ))
+            }
             {
               LENGTHS.map((length, index) => (
                 <div
                   class="figure"
                   data-length={length.id}
                   data-place={index === 0 ? "0" : index === 1 ? "1" : "-1"}
-                  style={`--shape:url(/assets/megumi/hair-${length.id}.webp);--ratio:${length.width / 1100}`}
+                  style={`--ratio:${length.width / 1100}`}
                 >
-                  <span class="figure-shade" />
                   <img
                     alt={length.alt}
+                    class="die-cut"
                     height="1100"
                     loading="lazy"
                     src={`/assets/megumi/hair-${length.id}.webp`}
@@ -262,7 +310,12 @@ const PICTURES = [
     <section aria-label="A quote from Megumi Kato" class="clip">
       <div class="clip-stage">
         <blockquote>
-          <p>“I’m fine with a chance to fall in love, just a little.”</p>
+          <p class="steps">
+            <span>“I’m fine with</span>
+            <span>a chance to</span>
+            <span>fall in love,</span>
+            <span>just a little.”</span>
+          </p>
           <footer>Megumi Kato</footer>
         </blockquote>
         <button
@@ -302,10 +355,9 @@ const PICTURES = [
               data-lightbox
               type="button"
             >
-              <img
+              <Print
                 alt={alt}
                 height={size[1]}
-                loading="lazy"
                 src={`/assets/megumi/${src}.webp`}
                 width={size[0]}
               />
@@ -315,27 +367,30 @@ const PICTURES = [
       </div>
     </section>
     <section class="back">
+      <div class="back-art">
+        <svg aria-hidden="true" viewBox="412 34 200 198">
+          {
+            NAME_STROKES.filter(({ part }) => part === "heart").map(
+              ({ d, x }) => <path d={d} transform={`translate(${x} 34)`} />,
+            )
+          }
+        </svg>
+        <img
+          alt="An ink drawing of Megumi in profile, wearing a hooded jacket and a backpack"
+          height="1372"
+          loading="lazy"
+          src="/assets/megumi/sketch.webp"
+          width="810"
+        />
+      </div>
       <Petals petals={BACK_PETALS} />
-      <img
-        alt="An ink drawing of Megumi in profile, wearing a hooded jacket and a backpack"
-        height="1372"
-        loading="lazy"
-        src="/assets/megumi/sketch.webp"
-        width="810"
-      />
       <div class="back-copy">
-        <h2>You won’t walk past her again.</h2>
+        <h2 class="steps">
+          <span>You won’t</span>
+          <span>walk past</span>
+          <span>her again.</span>
+        </h2>
         <p>Her given name, <span lang="ja">恵</span>, means blessing.</p>
-        <dl>
-          <dt>Birthday</dt>
-          <dd>September 23</dd>
-          <dt>School</dt>
-          <dd>Toyogasaki Academy</dd>
-          <dt>Voice</dt>
-          <dd>Kiyono Yasuno</dd>
-          <dt>Series</dt>
-          <dd>Saekano: How to Raise a Boring Girlfriend</dd>
-        </dl>
         <a class="button" href="#cover">Meet her again</a>
       </div>
       <p class="back-close">
@@ -385,9 +440,11 @@ const PICTURES = [
 
     const figures = [...document.querySelectorAll<HTMLElement>(".figure")];
     const lengths = [...document.querySelectorAll<HTMLElement>(".length")];
+    const hairStage = document.querySelector<HTMLElement>(".hair-stage");
 
     function chooseLength(id: string | undefined) {
       const active = lengths.findIndex((length) => length.dataset.length === id);
+      if (hairStage) hairStage.dataset.length = id;
       lengths.forEach((length, index) =>
         length.setAttribute("aria-pressed", String(index === active)),
       );

@@ -6,8 +6,8 @@ import { NAME_STROKES } from "./name-strokes";
   <text x="200" y="24">かとう</text>
   <text x="512" y="24">めぐみ</text>
   {
-    NAME_STROKES.map(({ d, part, x }, index) => (
-      <g class={part} style={`--stroke:${index}`} transform={`translate(${x} 34)`}>
+    NAME_STROKES.map(({ d, x }, index) => (
+      <g style={`--stroke:${index}`} transform={`translate(${x} 34)`}>
         <path d={d} />
       </g>
     ))

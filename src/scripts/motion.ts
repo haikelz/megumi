@@ -1,9 +1,16 @@
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
-import SplitText from "gsap/SplitText";
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+import { createHalftone } from "./halftone";
 
+gsap.registerPlugin(ScrollTrigger);
+
+const FINE_PITCH = 8;
+// Where her face sits on the stage, and which part of the picture stays in it.
+const HILL_CROPS = {
+  landscape: { face: [0.6, 0.24], nearFocus: [0.92, 0] },
+  portrait: { face: [0.48, 0.24], nearFocus: [0.71, 0] },
+} as const;
 const LENGTHS = ["short", "ponytail", "long"];
 const NAME_SIZE = { height: 232, width: 612 };
 // The crossing of the two thickest strokes in 恵, and how far they reach from it.
@@ -34,90 +41,140 @@ function dropPetals() {
 }
 
 function moveCover() {
-  gsap
-    .timeline({
-      defaults: { ease: "none" },
-      scrollTrigger: {
-        end: "bottom top",
-        scrub: true,
-        start: "top top",
-        trigger: ".cover",
-      },
-    })
-    .to(".cover-art", { yPercent: 14 }, 0)
-    .to(".cover > .name", { yPercent: 90 }, 0);
+  gsap.to(".cover h1", {
+    "--walk": "22vw",
+    ease: "none",
+    scrollTrigger: {
+      end: "bottom top",
+      scrub: true,
+      start: "top top",
+      trigger: ".cover",
+    },
+  });
+}
+
+function whenLoaded(image: HTMLImageElement) {
+  return new Promise<void>((resolve, reject) => {
+    const settle = () => (image.naturalWidth ? resolve() : reject());
+
+    if (image.complete) {
+      settle();
+      return;
+    }
+
+    image.addEventListener("load", settle, { once: true });
+    image.addEventListener("error", settle, { once: true });
+  });
 }
 
 function climbHill() {
-  gsap.from(".hill-before > *", {
-    clearProps: "clipPath",
-    clipPath: "inset(-20% 100% -20% 0%)",
-    duration: 0.9,
-    ease: "power4.inOut",
-    scrollTrigger: { start: "top 45%", trigger: ".hill" },
-    stagger: 0.15,
-  });
-  gsap
+  const section = document.querySelector<HTMLElement>(".hill");
+  const canvas = section?.querySelector<HTMLCanvasElement>(".hill-screen");
+  const far = section?.querySelector<HTMLImageElement>(".hill-far");
+  const near = section?.querySelector<HTMLImageElement>(".hill-near img");
+  if (!section || !canvas || !far || !near) return;
+  if (section.classList.contains("is-still")) return;
+  if (!document.createElement("canvas").getContext("webgl2")) {
+    section.classList.add("is-still");
+    return;
+  }
+
+  const portrait = matchMedia("(max-aspect-ratio: 1/1)");
+  const stacked = matchMedia("(max-aspect-ratio: 1/1), (max-height: 30rem)");
+  const scene = { colour: 0, farZoom: 1, fine: 0, morph: 0, nearZoom: 1.3 };
+  let draw: ReturnType<typeof createHalftone> | undefined;
+
+  function render() {
+    const coarse = Math.min(innerWidth, innerHeight) / 6;
+    draw?.({
+      ...scene,
+      ...HILL_CROPS[portrait.matches ? "portrait" : "landscape"],
+      pitch: coarse * (FINE_PITCH / coarse) ** scene.fine,
+    });
+  }
+
+  const timeline = gsap
     .timeline({
       defaults: { ease: "none" },
+      onUpdate: render,
       scrollTrigger: {
         end: "bottom bottom",
-        scrub: 0.5,
+        invalidateOnRefresh: true,
+        onRefresh: render,
+        scrub: 0.4,
         start: "top top",
-        trigger: ".hill",
+        trigger: section,
       },
     })
-    .fromTo(".hill-far", { scale: 1 }, { duration: 0.7, scale: 2.6 }, 0.1)
-    .to(".hill-before", { duration: 0.08, opacity: 0 }, 0.26)
-    .fromTo(
-      ".hill-near",
-      { opacity: 0 },
-      { duration: 0.001, opacity: 1 },
-      0.48,
+    .to(scene, { duration: 0.32, ease: "power1.out", fine: 1 }, 0)
+    .to(scene, { duration: 0.42, ease: "power1.in", farZoom: 2.4 }, 0.1)
+    .to(
+      ".hill-before",
+      { duration: 0.08, ease: "power2.in", xPercent: -101 },
+      0.36,
     )
-    .fromTo(
-      ".hill-near",
-      { clipPath: "inset(0% 49% 0% 50%)" },
-      { clipPath: "inset(0% 0% 0% 0%)", duration: 0.3, ease: "power2.inOut" },
-      0.45,
-    )
-    .fromTo(
-      ".hill-near img",
-      { scale: 1.3 },
-      { duration: 0.35, ease: "power2.out", scale: 1 },
-      0.45,
+    .to(scene, { duration: 0.14, morph: 1 }, 0.46)
+    .to(scene, { duration: 0.4, ease: "power2.out", nearZoom: 1 }, 0.46)
+    .to(scene, { colour: 1, duration: 0.22 }, 0.58)
+    .from(
+      ".hill-after",
+      {
+        duration: 0.1,
+        ease: "power3.out",
+        xPercent: () => (stacked.matches ? 0 : 101),
+        yPercent: () => (stacked.matches ? 101 : 0),
+      },
+      0.78,
     )
     .fromTo(
       ".hill-fate span",
       { clipPath: "inset(0% 0% 100% 0%)" },
-      { clipPath: "inset(0% 0% 0% 0%)", duration: 0.12, stagger: 0.1 },
-      0.68,
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 0.07, stagger: 0.05 },
+      0.83,
     )
-    .fromTo(
-      ".hill-after p:last-child",
-      { clipPath: "inset(-20% 100% -20% 0%)" },
-      { clipPath: "inset(-20% 0% -20% 0%)", duration: 0.08 },
-      0.88,
-    )
-    .to({}, { duration: 0.1 });
+    .to({}, { duration: 0.05 });
+
+  function showStills() {
+    const end = Math.min(section!.getBoundingClientRect().bottom, innerHeight);
+
+    draw = undefined;
+    timeline.revert();
+    section!.classList.add("is-still");
+    ScrollTrigger.refresh();
+
+    // The stills are shorter than the scroll they replace.
+    const shift = section!.getBoundingClientRect().bottom - end;
+    if (shift < 0) scrollBy({ behavior: "instant", top: shift });
+  }
+
+  canvas.addEventListener("webglcontextlost", showStills);
+  Promise.all([far, near].map(whenLoaded))
+    .then(() => {
+      const colours = getComputedStyle(canvas);
+      draw = createHalftone(canvas, {
+        far,
+        farFocus: [0.506, 0.6],
+        ink: colours.getPropertyValue("--jacket").trim(),
+        near,
+        paper: colours.getPropertyValue("--paper").trim(),
+      });
+      render();
+    })
+    .catch(showStills);
+
+  return () => canvas.removeEventListener("webglcontextlost", showStills);
 }
 
-function wipeHairHeading() {
-  SplitText.create(".hair-heading h2", {
-    autoSplit: true,
-    onSplit: ({ lines }) =>
-      gsap.fromTo(
-        lines,
-        { clipPath: "inset(-10% 100% -30% 0%)" },
-        {
-          clipPath: "inset(-10% 0% -30% 0%)",
-          duration: 1,
-          ease: "power4.inOut",
-          scrollTrigger: { start: "top 75%", trigger: ".hair-heading" },
-          stagger: 0.12,
-        },
-      ),
-    type: "lines",
+function stretchLong() {
+  gsap.from(".hair-long", {
+    ease: "none",
+    scaleY: 1,
+    scrollTrigger: {
+      end: "top 5%",
+      scrub: 0.4,
+      start: "top 75%",
+      trigger: ".hair-heading",
+    },
   });
 }
 
@@ -169,25 +226,21 @@ function openNameWindow() {
     );
     const scale = from * (to / from) ** view.progress;
     const travel = 1 - (1 - view.progress) ** 3;
-    const startX =
-      width / 2 + (WINDOW_CENTER.x - NAME_SIZE.width / 2) * from;
+    const startX = width / 2 + (WINDOW_CENTER.x - NAME_SIZE.width / 2) * from;
     const startY =
       height / 2 + (WINDOW_CENTER.y - NAME_SIZE.height / 2 - 17) * from;
     const x = startX + (width / 2 - startX) * travel - WINDOW_CENTER.x * scale;
-    const y =
-      startY + (height / 2 - startY) * travel - WINDOW_CENTER.y * scale;
+    const y = startY + (height / 2 - startY) * travel - WINDOW_CENTER.y * scale;
 
     zoom.forEach((group) =>
       group.setAttribute("transform", `translate(${x} ${y}) scale(${scale})`),
     );
   }
 
-  const portrait = matchMedia("(max-aspect-ratio: 1/1)");
-  const quote = SplitText.create(".clip blockquote p", {
-    aria: "none",
-    type: "words",
-  });
-  gsap.set(quote.words, { opacity: 0.5 });
+  const lines = gsap.utils.toArray<HTMLElement>(
+    ".clip blockquote span, .clip blockquote footer",
+  );
+  gsap.set(lines, { xPercent: 101 });
   gsap.set(".name-window", { display: "block" });
   drawWindow();
 
@@ -210,40 +263,23 @@ function openNameWindow() {
       0.04,
     )
     .to(".name-window", { autoAlpha: 0, duration: 0.01 }, 0.54)
-    .from(
-      ".clip blockquote",
-      {
-        duration: 0.16,
-        ease: "power3.out",
-        xPercent: () => (portrait.matches ? 0 : 101),
-        yPercent: () => (portrait.matches ? 101 : 0),
-      },
-      0.62,
+    .to(
+      lines,
+      { duration: 0.1, ease: "power3.out", stagger: 0.045, xPercent: 0 },
+      0.64,
     )
-    .from(
-      ".clip-media",
-      {
-        duration: 0.16,
-        ease: "power3.out",
-        scale: () => (portrait.matches ? 1 / 0.6 : 1),
-      },
-      0.62,
-    )
-    .to(quote.words, { duration: 0.03, opacity: 1, stagger: 0.014 }, 0.74)
     .to({}, { duration: 0.06 });
 
   function revealFocus(event: FocusEvent) {
     const trigger = timeline.scrollTrigger;
-    if (!trigger || !(event.target as Element).matches(":focus-visible")) return;
+    if (!trigger || !(event.target as Element).matches(":focus-visible"))
+      return;
     scrollTo({ behavior: "instant", top: trigger.end });
   }
 
   section.addEventListener("focusin", revealFocus);
 
-  return () => {
-    section.removeEventListener("focusin", revealFocus);
-    quote.revert();
-  };
+  return () => section.removeEventListener("focusin", revealFocus);
 }
 
 function openShutters() {
@@ -255,28 +291,16 @@ function openShutters() {
   ];
   const tiles = gsap.utils.toArray<HTMLElement>(".bento > *");
   gsap.set(tiles, { clipPath: (index: number) => closed[index % 4] });
-  gsap.set(".tile img", { scale: 1.35 });
 
   ScrollTrigger.batch(tiles, {
-    onEnter: (batch) => {
+    onEnter: (batch) =>
       gsap.to(batch, {
         clearProps: "clipPath",
         clipPath: "inset(0% 0% 0% 0%)",
         duration: 1,
         ease: "power4.inOut",
         stagger: 0.09,
-      });
-      gsap.to(
-        batch.flatMap((tile) => [...tile.querySelectorAll("img")]),
-        {
-          clearProps: "all",
-          duration: 1.5,
-          ease: "power3.out",
-          scale: 1,
-          stagger: 0.09,
-        },
-      );
-    },
+      }),
     once: true,
     start: "top 90%",
   });
@@ -289,7 +313,7 @@ function drawBackCover() {
       scrollTrigger: { start: "top 55%", trigger: ".back" },
     })
     .fromTo(
-      ".back > img",
+      ".back-art img",
       { "--drawn": "0%" },
       { "--drawn": "130%", duration: 2.2, ease: "power1.inOut" },
       0,
@@ -299,20 +323,24 @@ function drawBackCover() {
       { clipPath: "inset(0% 0% 100% 0%)", duration: 0.9, stagger: 0.5 },
       0.9,
     );
-  SplitText.create(".back-copy h2", {
-    autoSplit: true,
-    linesClass: "line",
-    mask: "lines",
-    onSplit: ({ lines }) =>
-      gsap.from(lines, {
-        duration: 1,
-        ease: "power4.out",
-        scrollTrigger: { start: "top 80%", trigger: ".back-copy" },
-        stagger: 0.12,
-        yPercent: 125,
-      }),
-    type: "lines",
+  gsap.from(".back-copy h2 span", {
+    duration: 1,
+    ease: "power4.out",
+    scrollTrigger: { start: "top 80%", trigger: ".back-copy" },
+    stagger: 0.12,
+    xPercent: 130,
   });
+}
+
+function seePrints() {
+  gsap.utils.toArray<HTMLElement>(".tile").forEach((tile) =>
+    ScrollTrigger.create({
+      end: "bottom 40%",
+      start: "top 60%",
+      toggleClass: "is-seen",
+      trigger: tile,
+    }),
+  );
 }
 
 export function startMotion(chooseLength: (id: string) => void) {
@@ -321,16 +349,20 @@ export function startMotion(chooseLength: (id: string) => void) {
   motion.add("(prefers-reduced-motion: no-preference)", () => {
     moveCover();
     dropPetals();
-    climbHill();
-    wipeHairHeading();
+    const leaveHill = climbHill();
+    stretchLong();
     const closeWindow = openNameWindow();
     openShutters();
     drawBackCover();
 
-    return closeWindow;
+    return () => {
+      leaveHill?.();
+      closeWindow?.();
+    };
   });
   motion.add(
-    "(prefers-reduced-motion: no-preference) and (min-width: 60rem) and (min-height: 40rem)",
+    "(prefers-reduced-motion: no-preference) and (min-width: 60rem) and (min-height: 40rem) and (min-aspect-ratio: 5/4)",
     () => growHair(chooseLength),
   );
+  motion.add("(hover: none)", seePrints);
 }
